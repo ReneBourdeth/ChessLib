@@ -39,6 +39,60 @@ namespace TestProject1
             // Add some additional tests
         }
 
+        [TestMethod]
+        public void T02_createRook()
+        {
+            IPiece myRook = new Rook(Color.White);
+            Assert.AreEqual(Color.White, myRook.Color);
+            Assert.AreEqual("R", myRook.Abbreviation);
+
+            IPiece myOtherRook = new Rook(Color.Black);
+            Assert.AreEqual(Color.Black, myOtherRook.Color);
+            Assert.AreEqual("r", myOtherRook.Abbreviation);
+        }
+
+        [TestMethod]
+        public void T03_rookCanMove()
+        {
+            IPiece myRook = new Rook(Color.White);
+
+            IBoardLocation source = new ChessBoardLocation(4, 3, "d4");
+            IBoardLocation destination1 = new ChessBoardLocation(4, 7, "h4");
+            IBoardLocation destination2 = new ChessBoardLocation(1, 3, "d1");
+            IBoardLocation invalidDestination = new ChessBoardLocation(2, 5, "f2");
+
+            Assert.IsTrue(myRook.CanMove(source, destination1, false));
+            Assert.IsTrue(myRook.CanMove(source, destination2, false));
+            Assert.IsFalse(myRook.CanMove(source, invalidDestination, false));
+        }
+
+        [TestMethod]
+        public void T04_createPawn()
+        {
+            IPiece myPawn = new Pawn(Color.White);
+            Assert.AreEqual(Color.White, myPawn.Color);
+            Assert.AreEqual("P", myPawn.Abbreviation);
+
+            IPiece myOtherPawn = new Pawn(Color.Black);
+            Assert.AreEqual(Color.Black, myOtherPawn.Color);
+            Assert.AreEqual("p", myOtherPawn.Abbreviation);
+        }
+
+        [TestMethod]
+        public void T05_pawnCanMove()
+        {
+            IPiece myPawn = new Pawn(Color.White);
+
+            IBoardLocation source = new ChessBoardLocation(6, 3, "d2");
+            IBoardLocation destination1 = new ChessBoardLocation(5, 3, "d3");
+            IBoardLocation destination2 = new ChessBoardLocation(4, 3, "d4");
+            IBoardLocation invalidDestination = new ChessBoardLocation(4, 4, "e4");
+
+            Assert.IsTrue(myPawn.CanMove(source, destination1, false));
+            Assert.IsTrue(myPawn.CanMove(source, destination2, false));
+            Assert.IsFalse(myPawn.CanMove(source, invalidDestination, false));
+        }
+
 
 
     }
