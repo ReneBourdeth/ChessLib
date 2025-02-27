@@ -13,7 +13,7 @@ namespace ChessLib
         bool CanMove(IBoardLocation source, IBoardLocation destination, bool isCapture);
         bool CanMove(IBoardLocation source, IBoardLocation destination, IChessState gameState);
 
-        bool CanMove(IBoardLocation source, IBoardLocation destination, IChessState gameState);
+        
         Color Color
         {
             get; 
