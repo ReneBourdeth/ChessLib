@@ -8,7 +8,13 @@ namespace ChessLib
 {
     public class ChessState : IChessState
     {
-        IPiece[,] pece;
+        private IPiece[,] _theBoard;
+
+        public ChessState (int nRow, int nCol)
+        {
+            _theBoard = IPiece[nRow, nCol];
+        }
+
         public IPiece this[IBoardLocation location] { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
         public IPiece this[string squareName] { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
         public IPiece this[int row, int col] { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }

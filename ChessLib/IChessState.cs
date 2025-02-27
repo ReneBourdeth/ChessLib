@@ -28,5 +28,7 @@ namespace ChessLib
 
         //return a string that represents gameState
         string GameStateString { get; set; }
+
+        // check here if King is in check
     }
 }
