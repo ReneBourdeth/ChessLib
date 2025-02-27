@@ -11,6 +11,7 @@ namespace ChessLib
     {
         // Would the move be legal on an empty board?
         bool CanMove(IBoardLocation source, IBoardLocation destination, bool isCapture);
+        bool CanMove(IBoardLocation source, IBoardLocation destination, IChessState gameState);
 
         bool CanMove(IBoardLocation source, IBoardLocation destination, IChessState gameState);
         Color Color
