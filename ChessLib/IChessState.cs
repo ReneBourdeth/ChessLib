@@ -20,7 +20,7 @@ namespace ChessLib
         bool[] CanCastleQueenSide { get; set; }
         int DrawCount { get; set; }
         IBoardLocation EnPassantSquare { get; set; }
-        int MOveNumber {  get; set; }
+        int MoveNumber {  get; set; }
         int nColumns {  get; set; }
         int nRows { get; set; }
         bool WhiteToMove {  get; set; }
