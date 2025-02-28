@@ -20,7 +20,7 @@ namespace ChessLib
 
         public bool CanMove(IBoardLocation source, IBoardLocation destination, bool isCapture)
         {
-            //Need to be implemented
+            //Needs to be implemented
             return source.Row == destination.Row || source.Column == destination.Column;
         }
     }
