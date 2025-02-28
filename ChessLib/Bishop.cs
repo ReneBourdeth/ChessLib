@@ -14,11 +14,11 @@ namespace ChessLib
             Color = bishopColor;
             if (Color == Color.Black)
             {
-                Abbreviation = "k";
+                Abbreviation = "b";
             }
             else
             {
-                Abbreviation = "K";
+                Abbreviation = "B";
             }
         }
 
