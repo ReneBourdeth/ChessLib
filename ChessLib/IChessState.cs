@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -28,6 +29,9 @@ namespace ChessLib
 
         //return a string that represents gameState
         string GameStateString { get; set; }
+
+        bool DoesMovePutKingInCheck(Color color, IBoardLocation source, IBoardLocation destination);
+        IPiece GetPieceAt(IBoardLocation destination);
 
         // check here if King is in check
     }
