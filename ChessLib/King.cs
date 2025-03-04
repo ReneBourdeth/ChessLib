@@ -57,6 +57,6 @@ namespace ChessLib
             }
 
             return !gameState.DoesMovePutKingInCheck(this.Color,source,destination);
-        }
+        }+
     }
 }
