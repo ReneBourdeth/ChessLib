@@ -25,6 +25,7 @@ namespace ChessLib
         public Color Color
         {
             get;
+
         }
 
         public string Abbreviation
