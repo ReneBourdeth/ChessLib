@@ -41,5 +41,23 @@ namespace ChessLib
                    (rowDifference == 0 && columnDifference == 1) ||
                    (rowDifference == 1 && columnDifference == 1);
         }
+
+        public bool CanMove(IBoardLocation source, IBoardLocation destination, IChessState gameState)
+        {
+            if (!CanMove (source, destination, false))
+            {
+                return false;
+            }
+
+            IPiece pieceAtDestination = gameState.GetPieceAt(destination);
+            if (pieceAtDestination != null && pieceAtDestination.Color==this.Color)
+            {
+                return false; //Cannot move to a square occupied by the same color piece.
+            }
+            return !gameState.DoesMovePutKingInCheck(this.Color,source,destination);
+
+
+
+        }
     }
 }
