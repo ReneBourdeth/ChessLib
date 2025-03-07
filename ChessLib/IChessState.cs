@@ -21,7 +21,7 @@ namespace ChessLib
         bool[] CanCastleQueenSide { get; set; }
         int DrawCount { get; set; }
         IBoardLocation EnPassantSquare { get; set; }
-        int MOveNumber {  get; set; }
+        int MoveNumber {  get; set; }
         int nColumns {  get; set; }
         int nRows { get; set; }
         bool WhiteToMove {  get; set; }
@@ -29,9 +29,6 @@ namespace ChessLib
 
         //return a string that represents gameState
         string GameStateString { get; set; }
-
-        IPiece GetPieceAt(IBoardLocation destination);
-        bool DoesMovePutKingInCheck(Color color, IBoardLocation source, IBoardLocation destination);
 
         // check here if King is in check
     }
