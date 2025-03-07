@@ -30,6 +30,9 @@ namespace ChessLib
         //return a string that represents gameState
         string GameStateString { get; set; }
 
+        IPiece GetPieceAt(IBoardLocation destination);
+        bool DoesMovePutKingInCheck(Color color, IBoardLocation source, IBoardLocation destination);
+
         // check here if King is in check
     }
 }

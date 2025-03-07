@@ -23,6 +23,11 @@ namespace ChessLib
             //Needs to be implemented
             return source.Row == destination.Row || source.Column == destination.Column;
         }
+
+        public bool CanMove(IBoardLocation source, IBoardLocation destination, IChessState gameState)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
 

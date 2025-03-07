@@ -36,8 +36,44 @@ namespace TestProject1
 
             Assert.IsTrue(myKing.CanMove(source, destination, false));
 
-            // Add some additional tests
+            //Add additional tests
+            // Test basic valid moves (using CanMove with isCapture)
+            Assert.IsTrue(myKing.CanMove(source, new ChessBoardLocation(3, 3, "d3"), false)); // Up
+            Assert.IsTrue(myKing.CanMove(source, new ChessBoardLocation(5, 3, "d5"), false)); // Down
+            Assert.IsTrue(myKing.CanMove(source, new ChessBoardLocation(4, 2, "c4"), false)); // Left
+            Assert.IsTrue(myKing.CanMove(source, new ChessBoardLocation(4, 4, "e4"), false)); // Right
+            Assert.IsTrue(myKing.CanMove(source, new ChessBoardLocation(3, 2, "c3"), false)); // Up-Left
+            Assert.IsTrue(myKing.CanMove(source, new ChessBoardLocation(3, 4, "e3"), false)); // Up-Right
+            Assert.IsTrue(myKing.CanMove(source, new ChessBoardLocation(5, 2, "c5"), false)); // Down-Left
+            Assert.IsTrue(myKing.CanMove(source, new ChessBoardLocation(5, 4, "e5"), false)); // Down-Right
+
+            // Test invalid moves
+            Assert.IsFalse(myKing.CanMove(source, new ChessBoardLocation(2, 3, "d2"), false)); // 2 squares up
+            Assert.IsFalse(myKing.CanMove(source, new ChessBoardLocation(4, 1, "b4"), false)); // 2 squares left
+            Assert.IsFalse(myKing.CanMove(source, source, false)); // Same position
+
+            // Edge case: King at h8 (7,7)
+            IBoardLocation h8 = new ChessBoardLocation(7, 7, "h8");
+            Assert.IsTrue(myKing.CanMove(h8, new ChessBoardLocation(6, 7, "h7"), false)); // Up
+            Assert.IsFalse(myKing.CanMove(h8, new ChessBoardLocation(8, 7, "h9"), false)); // Off board
+
+            // Test game-state logic (using CanMove with IChessState)
+            // Case 1: Destination has same-color piece
+            var gameStateSameColor = new MockChessState();
+            gameStateSameColor.PlacePiece(new King(Color.White), new ChessBoardLocation(3, 3, "d3"));
+            Assert.IsFalse(myKing.CanMove(source, new ChessBoardLocation(3, 3, "d3"), gameStateSameColor));
+
+            // Case 2: Move would put king in check
+            var gameStateInCheck = new MockChessState();
+            gameStateInCheck.SetDoesMovePutKingInCheck(true);
+            Assert.IsFalse(myKing.CanMove(source, new ChessBoardLocation(3, 3, "d3"), gameStateInCheck));
+
+            // Case 3: Valid move (destination empty, no check)
+            var gameStateValid = new MockChessState();
+            Assert.IsTrue(myKing.CanMove(source, new ChessBoardLocation(3, 3, "d3"), gameStateValid));
         }
+    }
+            
 
         [TestMethod]
         public void T02_createRook()
