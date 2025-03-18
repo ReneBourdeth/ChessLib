@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace ChessLib
 {
-    public class Rook:IPiece
+    public class Rook : IPiece
     {
         public Rook(Color rookColor)
         {
@@ -24,6 +24,11 @@ namespace ChessLib
         {
             // A rook moves either horizontally or vertically
             return source.Row == destination.Row || source.Column == destination.Column;
+        }
+
+        public bool CanMove(IBoardLocation source, IBoardLocation destination, IChessState gameState)
+        {
+            throw new NotImplementedException();
         }
     }
 }

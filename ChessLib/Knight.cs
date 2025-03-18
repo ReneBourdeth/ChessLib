@@ -24,6 +24,11 @@ namespace ChessLib
             return (rowDifference == 2 && columnDifference == 1) ||
                    (rowDifference == 1 && columnDifference == 2);
         }
+
+        public bool CanMove(IBoardLocation source, IBoardLocation destination, IChessState gameState)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
 

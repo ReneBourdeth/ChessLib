@@ -38,5 +38,10 @@ namespace ChessLib
                 return (rowDifference == direction && columnDifference == 0) || (firstMove && rowDifference == 2 * direction && columnDifference == 0);
             }
         }
+
+        public bool CanMove(IBoardLocation source, IBoardLocation destination, IChessState gameState)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
