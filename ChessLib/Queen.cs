@@ -44,5 +44,10 @@ namespace ChessLib
                    source.Column == destination.Column           ||
                    (rowDifference > 0 && columnDifference > 0) && (rowDifference == columnDifference); // bishop movement
         }
+
+        public bool CanMove(IBoardLocation source, IBoardLocation destination, IChessState gameState)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

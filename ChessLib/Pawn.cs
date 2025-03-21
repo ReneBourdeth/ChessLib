@@ -85,6 +85,5 @@ namespace ChessLib
             // Invalid move
             return false;
         }
-
     }
 }

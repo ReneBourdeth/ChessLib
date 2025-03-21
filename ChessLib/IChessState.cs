@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -25,11 +26,16 @@ namespace ChessLib
         int nRows { get; set; }
         bool WhiteToMove {  get; set; }
 
+        // added from teach code
+        bool CanMove(IBoardLocation source, IBoardLocation destination);
 
         bool CanMove(IBoardLocation source,IBoardLocation destination);
 
         //return a string that represents gameState
         string GameStateString { get; set; }
+
+        IPiece GetPieceAt(IBoardLocation destination);
+        bool DoesMovePutKingInCheck(Color color, IBoardLocation source, IBoardLocation destination);
 
         // check here if King is in check
     }
