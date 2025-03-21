@@ -26,6 +26,8 @@ namespace ChessLib
         bool WhiteToMove {  get; set; }
 
 
+        bool CanMove(IBoardLocation source,IBoardLocation destination);
+
         //return a string that represents gameState
         string GameStateString { get; set; }
 
