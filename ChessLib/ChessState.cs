@@ -28,11 +28,14 @@ namespace ChessLib
             }
         }
         //Implemented IPiece method with location
-        public IPiece this[IBoardLocation location] { get => _theBoard[location.Row, location.Column]; set => _theBoard[location.Row, location.Column] = value; }
+        public IPiece this[IBoardLocation location] 
+
+        { get => _theBoard[location.Row, location.Column]; set => _theBoard[location.Row, location.Column] = value; }
         //Method of conversion of string to number needs to be implemented
         public IPiece this[string squareName] { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
         //Implemented IPiece method with rows and columns
         public IPiece this[int row, int col]{ get => _theBoard[row, col]; set => _theBoard[row, col] = value; }
+        // Working on CanCastleKingSide currently
         public bool[] CanCastleKingSide { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
         public bool[] CanCastleQueenSide { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
         public int DrawCount { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
