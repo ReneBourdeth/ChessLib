@@ -20,12 +20,12 @@ namespace ChessLib
 
         public bool CanMove(IBoardLocation source, IBoardLocation destination, bool isCapture)
         {
-            int rowDifference = Math.Abs(destination.Row - source.Row};
-            int columnDifference = Math.Abs(destination.Column - source.Column);
+        //    int rowDifference = Math.Abs(destination.Row - source.Row};
+        //    int columnDifference = Math.Abs(destination.Column - source.Column);
             
-        //Needs to be fixed
-            return (rowDifference == 2 && columnDifference == 1) ||
-                 (rowDifference == 1 && columnDifference == 2);
+        ////Needs to be fixed
+        //    return (rowDifference == 2 && columnDifference == 1) ||
+        //         (rowDifference == 1 && columnDifference == 2);
             return true;
         }
 

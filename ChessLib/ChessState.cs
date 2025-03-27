@@ -30,8 +30,20 @@ namespace ChessLib
         }
         //Implemented IPiece method with location
         public IPiece this[IBoardLocation location] { get => _theBoard[location.Row, location.Column]; set => _theBoard[location.Row, location.Column] = value; }
-        //Method of conversion of string to number needs to be implemented
-        public IPiece this[string squareName] { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        //Implemented IPiece method with squarename conversion
+        public IPiece this[string squareName]
+        {
+            get
+            {
+                var (row, col) = ConvertSquareToCoordinates(squareName);
+                return _theBoard[row, col];
+            }
+            set
+            {
+                var (row, col) = ConvertSquareToCoordinates(squareName);
+                _theBoard[row, col] = value;
+            }
+        }
         //Implemented IPiece method with rows and columns
         public IPiece this[int row, int col]{ get => _theBoard[row, col]; set => _theBoard[row, col] = value; }
         // Working on CanCastleKingSide currently
@@ -74,6 +86,25 @@ namespace ChessLib
         public bool CanMove(IBoardLocation source, IBoardLocation destination, IChessState state)
         {
             throw new NotImplementedException();
+        }
+
+
+        //Added conversion from square name to coordinates
+        private (int, int) ConvertSquareToCoordinates(string squareName)
+        {
+            if (squareName.Length < 2 || squareName.Length > 3)
+                throw new ArgumentException("Invalid square name");
+
+            char file = squareName[0];
+            int rank = int.Parse(squareName.Substring(1)) - 1;
+
+            int col = file - 'a';
+            int row = nRows - rank - 1;
+
+            if (row < 0 || row > nRows || col < 0 || col >= nColumns)
+                throw new ArgumentException("Square name out of bounds");
+
+            return (row, col);
         }
     }
 }
