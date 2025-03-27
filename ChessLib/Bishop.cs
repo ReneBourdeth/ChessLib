@@ -39,5 +39,10 @@ namespace ChessLib
 
             return (rowDifference > 0 && columnDifference > 0) && (rowDifference == columnDifference);
         }
+
+        public bool CanMove(IBoardLocation source, IBoardLocation destination, IChessState gameState)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

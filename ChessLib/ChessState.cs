@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Collections.Specialized;
+using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -76,6 +76,26 @@ namespace ChessLib
         public string GameStateString { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
 
         public object Clone()
+        {
+            throw new NotImplementedException();
+        }
+
+        public bool CanMove(IBoardLocation source, IBoardLocation destination)
+        {
+            return true;
+        }
+
+        public IPiece GetPieceAt(IBoardLocation destination)
+        {
+            throw new NotImplementedException();
+        }
+
+        public bool DoesMovePutKingInCheck(Color color, IBoardLocation source, IBoardLocation destination)
+        {
+            throw new NotImplementedException();
+        }
+
+        public bool CanMove(IBoardLocation source, IBoardLocation destination, IChessState state)
         {
             throw new NotImplementedException();
         }
