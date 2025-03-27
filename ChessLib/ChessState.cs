@@ -30,31 +30,23 @@ namespace ChessLib
         }
 
         // converting piece strings to a matching numbers
-        //public int stringConversion(string pieceName)
-        //{
-        //    if (pieceName.Length > 2 || pieceName.Length < 2) throw new NotImplementedException("string_Too_Long");
+        public int stringConversion(string pieceName)
+        {
+            //if (pieceName.Length > 2 || pieceName.Length < 2) throw new NotImplementedException("string_Too_Long");
 
-            
-        //    char firstChar = pieceName.ToCharArray()[0];
-        //    char secondChar = pieceName.ToCharArray()[1];
 
-        //    int pieceType = firstChar - '0'; // letters are col
-        //    int piecePos = secondChar - '0'; // nbs are rows
+            //char firstChar = pieceName.ToCharArray()[0];
+            //char secondChar = pieceName.ToCharArray()[1];
 
-            
+            //int pieceType = firstChar - '0'; // letters are col
+            //int piecePos = secondChar - '0'; // nbs are rows
 
-        //    return;
-        //}
+
+
+            return 1;
+        }
 
         // interface between userInface and canMove - from class 3/27/25
-        //public bool CanMove(IBoardLocation source, IBoardLocation destination)
-        //{
-        //    bool canMove = false;
-        //    if (this[source] != null)
-        //    {
-        //        canMove = this[source].CanMove(source, destination, this);
-        //    }
-        //}
 
 
         //Implemented IPiece method with location
@@ -82,7 +74,12 @@ namespace ChessLib
 
         public bool CanMove(IBoardLocation source, IBoardLocation destination)
         {
-            return true;
+            bool canMove = false;
+            if (this[source] != null)
+            {
+                canMove = this[source].CanMove(source, destination, this);
+            }
+            return canMove;
         }
 
         public IPiece GetPieceAt(IBoardLocation destination)
