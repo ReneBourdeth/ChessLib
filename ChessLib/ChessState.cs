@@ -51,7 +51,7 @@ namespace ChessLib
 
         public bool CanMove(IBoardLocation source, IBoardLocation destination)
         {
-            throw new NotImplementedException();
+            return true;
         }
 
         public IPiece GetPieceAt(IBoardLocation destination)
@@ -60,6 +60,11 @@ namespace ChessLib
         }
 
         public bool DoesMovePutKingInCheck(Color color, IBoardLocation source, IBoardLocation destination)
+        {
+            throw new NotImplementedException();
+        }
+
+        public bool CanMove(IBoardLocation source, IBoardLocation destination, IChessState state)
         {
             throw new NotImplementedException();
         }

@@ -25,6 +25,11 @@ namespace TestProject1
             throw new NotImplementedException();
         }
 
+        public bool CanMove(IBoardLocation source, IBoardLocation destination, IChessState state)
+        {
+            throw new NotImplementedException();
+        }
+
         public object Clone()
         {
             throw new NotImplementedException();
