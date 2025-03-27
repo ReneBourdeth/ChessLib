@@ -29,6 +29,9 @@ namespace ChessLib
         // added from teach code
         bool CanMove(IBoardLocation source, IBoardLocation destination);
 
+        bool CanMove(IBoardLocation source,IBoardLocation destination,
+            IChessState state);
+
         //return a string that represents gameState
         string GameStateString { get; set; }
 
