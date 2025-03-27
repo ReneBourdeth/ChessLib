@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.Specialized;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -27,14 +28,45 @@ namespace ChessLib
                 }
             }
         }
+
+        // converting piece strings to a matching numbers
+        //public int stringConversion(string pieceName)
+        //{
+        //    if (pieceName.Length > 2 || pieceName.Length < 2) throw new NotImplementedException("string_Too_Long");
+
+            
+        //    char firstChar = pieceName.ToCharArray()[0];
+        //    char secondChar = pieceName.ToCharArray()[1];
+
+        //    int pieceType = firstChar - '0'; // letters are col
+        //    int piecePos = secondChar - '0'; // nbs are rows
+
+            
+
+        //    return;
+        //}
+
+        // interface between userInface and canMove - from class 3/27/25
+        //public bool CanMove(IBoardLocation source, IBoardLocation destination)
+        //{
+        //    bool canMove = false;
+        //    if (this[source] != null)
+        //    {
+        //        canMove = this[source].CanMove(source, destination, this);
+        //    }
+        //}
+
+
         //Implemented IPiece method with location
         public IPiece this[IBoardLocation location] { get => _theBoard[location.Row, location.Column]; set => _theBoard[location.Row, location.Column] = value; }
         //Method of conversion of string to number needs to be implemented
         public IPiece this[string squareName] { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
         //Implemented IPiece method with rows and columns
         public IPiece this[int row, int col]{ get => _theBoard[row, col]; set => _theBoard[row, col] = value; }
+
         public bool[] CanCastleKingSide { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
         public bool[] CanCastleQueenSide { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+
         public int DrawCount { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
         public IBoardLocation EnPassantSquare { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
         public int MoveNumber { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
