@@ -21,8 +21,9 @@ namespace ChessLib
         public bool CanMove(IBoardLocation source, IBoardLocation destination, bool isCapture)
         {
             //Needs to be implemented
-            return (rowDifference == 2 && columnDifference == 1) ||
-                   (rowDifference == 1 && columnDifference == 2);
+            //return (rowDifference == 2 && columnDifference == 1) ||
+            //       (rowDifference == 1 && columnDifference == 2);
+            return true;
         }
 
         public bool CanMove(IBoardLocation source, IBoardLocation destination, IChessState gameState)
