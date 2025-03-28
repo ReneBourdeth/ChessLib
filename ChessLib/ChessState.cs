@@ -96,7 +96,7 @@ namespace ChessLib
                 throw new ArgumentException("Invalid square name");
 
             char file = squareName[0];
-            int rank = int.Parse(squareName.Substring(1)) - 1;
+            int rank = (char)squareName[1] - 1;
 
             int col = file - 'a';
             int row = nRows - rank - 1;
