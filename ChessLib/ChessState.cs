@@ -92,14 +92,11 @@ namespace ChessLib
         //Added conversion from square name to coordinates
         private (int, int) ConvertSquareToCoordinates(string squareName)
         {
-            if (squareName.Length < 2 || squareName.Length > 3)
+            if (squareName.Length < 2 || squareName.Length > 2)
                 throw new ArgumentException("Invalid square name");
 
-            char file = squareName[0];
-            int rank = (char)squareName[1] - 1;
-
-            int col = file - 'a';
-            int row = nRows - rank - 1;
+            int col = squareName[0] - 'a';
+            int row = nRows - (char)squareName[1] - 1 - 1;
 
             if (row < 0 || row > nRows || col < 0 || col >= nColumns)
                 throw new ArgumentException("Square name out of bounds");
