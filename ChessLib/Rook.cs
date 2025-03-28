@@ -23,12 +23,13 @@ namespace ChessLib
         public bool CanMove(IBoardLocation source, IBoardLocation destination, bool isCapture)
         {
             // A rook moves either horizontally or vertically
-            return source.Row == destination.Row || source.Column == destination.Column;
+            return false; 
         }
 
         public bool CanMove(IBoardLocation source, IBoardLocation destination, IChessState gameState)
         {
-            throw new NotImplementedException();
+            // A rook moves either horizontally or vertically
+            return source.Row == destination.Row || source.Column == destination.Column;
         }
     }
 }
