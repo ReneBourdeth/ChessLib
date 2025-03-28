@@ -95,8 +95,11 @@ namespace ChessLib
             if (squareName.Length < 2 || squareName.Length > 2)
                 throw new ArgumentException("Invalid square name");
 
-            int col = squareName[0] - 'a';
-            int row = nRows - (char)squareName[1] - 1 - 1;
+            char file = squareName[0];
+            int rank = (int)squareName[1] - 1;
+
+            int col = file - 'a';
+            int row = nRows - rank - 1;
 
             if (row < 0 || row > nRows || col < 0 || col >= nColumns)
                 throw new ArgumentException("Square name out of bounds");
