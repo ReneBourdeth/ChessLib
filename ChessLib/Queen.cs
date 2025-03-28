@@ -34,20 +34,21 @@ namespace ChessLib
 
         public bool CanMove(IBoardLocation source, IBoardLocation destination, bool isCapture)
         {
+            //We need to implement can move of which pieces can be captured
+            return false;
+        }
+
+        public bool CanMove(IBoardLocation source, IBoardLocation destination, IChessState gameState)
+        {
             int rowDifference = Math.Abs(source.Row - destination.Row);
             int columnDifference = Math.Abs(source.Column - destination.Column);
 
             return (rowDifference == 1 && columnDifference == 0) || // king movement 
                    (rowDifference == 0 && columnDifference == 1) ||
                    (rowDifference == 1 && columnDifference == 1) ||
-                   source.Row == destination.Row                 || // rook movement
-                   source.Column == destination.Column           ||
+                   source.Row == destination.Row || // rook movement
+                   source.Column == destination.Column ||
                    (rowDifference > 0 && columnDifference > 0) && (rowDifference == columnDifference); // bishop movement
-        }
-
-        public bool CanMove(IBoardLocation source, IBoardLocation destination, IChessState gameState)
-        {
-            throw new NotImplementedException();
         }
     }
 }
