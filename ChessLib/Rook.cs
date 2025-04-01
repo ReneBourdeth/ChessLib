@@ -30,5 +30,6 @@ namespace ChessLib
         {
             throw new NotImplementedException();
         }
+
     }
 }

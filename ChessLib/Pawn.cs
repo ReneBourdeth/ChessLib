@@ -7,13 +7,6 @@ using System.Threading.Tasks;
 
 namespace ChessLib
 {
-    //rules for movement of pawn
-    //can move either one step or two steps in it's first move
-    //can only move one step afer first move
-    //can only capture diagonl;ly
-    //can't move backwards
-    //can only move forward
-    //can only move diagonal if it is isCapture
     public class Pawn : IPiece
     {
         public Pawn(Color pawnColor)
@@ -46,8 +39,14 @@ namespace ChessLib
             }
             return returnValue;
         }
-     
-        
+
+        // Rules
+        // pawn CANNOT move backwards; it can ONLY move forward
+        // it can ONLY capture the enemy's piece
+        // it can ONLY capture diagonal
+        // it can ONLY move diagonal if it isCapture
+        // it can move two steps forward in its' first move, and one step afterwards
+        // they can not jump the pieces
         public bool CanMove(IBoardLocation source, IBoardLocation destination, IChessState gameState)
         {
             int rowDiff = destination.Row - source.Row;
@@ -85,5 +84,6 @@ namespace ChessLib
             // Invalid move
             return false;
         }
+
     }
 }
