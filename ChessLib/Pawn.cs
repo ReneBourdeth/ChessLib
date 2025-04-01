@@ -52,7 +52,7 @@ namespace ChessLib
             //JF: Fixed multiple returns
             bool result = false;
 
-            int START_ROW = this.Color == Color.White ?  6 : 2;
+            int START_ROW = this.Color == Color.White ?  6 : 1;
             int MOV_DIR = (this.Color == Color.White) ? -1 : 1;
 
            
