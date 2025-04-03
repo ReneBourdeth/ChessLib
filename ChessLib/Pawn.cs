@@ -23,6 +23,7 @@ namespace ChessLib
             Abbreviation = (Color == Color.Black) ? "p" : "P";
 
         }
+
         public Color Color { get; }
 
         public string Abbreviation { get; }

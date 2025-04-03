@@ -13,10 +13,10 @@ namespace ChessLib
             Color = knightColor;
             Abbreviation = Color == Color.Black ? "n" : "N";
         }
-        public Color Color { get; }
-        public string Abbreviation { get; }
 
-        Color IPiece.Color => throw new NotImplementedException();
+        public Color Color { get; }
+
+        public string Abbreviation { get; }
 
         public bool CanMove(IBoardLocation source, IBoardLocation destination, bool isCapture)
         {

@@ -12,25 +12,12 @@ namespace ChessLib
         public Bishop(Color bishopColor)
         {
             Color = bishopColor;
-            if (Color == Color.Black)
-            {
-                Abbreviation = "b";
-            }
-            else
-            {
-                Abbreviation = "B";
-            }
+            Abbreviation = Color == Color.Black ? "b" : "B";
         }
 
-        public Color Color
-        {
-            get;
-        }
+        public Color Color { get; }
 
-        public string Abbreviation
-        {
-            get;
-        }
+        public string Abbreviation{ get; }
 
         public bool CanMove(IBoardLocation source, IBoardLocation destination, bool isCapture)
         {

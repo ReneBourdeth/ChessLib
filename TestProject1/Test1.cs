@@ -129,5 +129,41 @@ namespace TestProject1
             Assert.IsFalse(myPawn.CanMove(source, invalidDestination, false));
         }
 
+        [TestMethod]
+        public void T06_createBishop()
+        {
+            IPiece myBishop = new Bishop(Color.White);
+            Assert.AreEqual(Color.White, myBishop.Color);
+            Assert.AreEqual("B", myBishop.Abbreviation);
+
+            IPiece myOtherBishop = new Bishop(Color.Black);
+            Assert.AreEqual(Color.Black, myOtherBishop.Color);
+            Assert.AreEqual("b", myOtherBishop.Abbreviation);
+        }
+
+        [TestMethod]
+        public void T08_createKnight()
+        {
+            IPiece myKnight = new Knight(Color.White);
+            Assert.AreEqual(Color.White, myKnight.Color);
+            Assert.AreEqual("N", myKnight.Abbreviation);
+
+            IPiece myOtherKnight = new Knight(Color.Black);
+            Assert.AreEqual(Color.Black, myOtherKnight.Color);
+            Assert.AreEqual("n", myOtherKnight.Abbreviation);
+        }
+
+        [TestMethod]
+        public void T10_createQueen()
+        {
+            IPiece myQueen = new Queen(Color.White);
+            Assert.AreEqual(Color.White, myQueen.Color);
+            Assert.AreEqual("Q", myQueen.Abbreviation);
+
+            IPiece myOtherQueen = new Queen(Color.Black);
+            Assert.AreEqual(Color.Black, myOtherQueen.Color);
+            Assert.AreEqual("q", myOtherQueen.Abbreviation);
+        }
+
     }
 }

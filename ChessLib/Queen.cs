@@ -12,25 +12,12 @@ namespace ChessLib
         public Queen(Color queenColor)
         {
             Color = queenColor;
-            if (Color == Color.Black)
-            {
-                Abbreviation = "q";
-            }
-            else
-            {
-                Abbreviation = "Q";
-            }
+            Abbreviation = Color == Color.Black ? "q" : "Q";
         }
 
-        public Color Color
-        {
-            get;
-        }
+        public Color Color{ get; }
 
-        public string Abbreviation
-        {
-            get;
-        }
+        public string Abbreviation{ get;}
 
         public bool CanMove(IBoardLocation source, IBoardLocation destination, bool isCapture)
         {
