@@ -30,5 +30,6 @@ namespace ChessLib
             // A rook moves either horizontally or vertically
             return source.Row == destination.Row || source.Column == destination.Column;
         }
+
     }
 }
