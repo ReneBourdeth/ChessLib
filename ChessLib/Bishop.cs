@@ -34,6 +34,12 @@ namespace ChessLib
 
         public bool CanMove(IBoardLocation source, IBoardLocation destination, bool isCapture)
         {
+             
+            return false;
+        }
+
+        public bool CanMove(IBoardLocation source, IBoardLocation destination, IChessState gameState)
+        {
             int rowDifference = Math.Abs(source.Row - destination.Row);
             int columnDifference = Math.Abs(source.Column - destination.Column);
 

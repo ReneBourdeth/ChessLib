@@ -72,8 +72,8 @@ namespace TestProject1
             var gameStateValid = new MockChessState();
             Assert.IsTrue(myKing.CanMove(source, new ChessBoardLocation(3, 3, "d3"), gameStateValid));
         }
-    }
-            
+
+
 
         [TestMethod]
         public void T02_createRook()
@@ -128,8 +128,6 @@ namespace TestProject1
             Assert.IsTrue(myPawn.CanMove(source, destination2, false));
             Assert.IsFalse(myPawn.CanMove(source, invalidDestination, false));
         }
-
-
 
     }
 }

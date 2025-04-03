@@ -35,30 +35,29 @@ namespace ChessLib
 
         public bool CanMove(IBoardLocation source, IBoardLocation destination, bool isCapture)
         {
-            int rowDifference = Math.Abs(source.Row - destination.Row);
-            int columnDifference = Math.Abs(source.Column - destination.Column);
-            
-            return (rowDifference == 1 && columnDifference == 0) ||
-                   (rowDifference == 0 && columnDifference == 1) ||
-                   (rowDifference == 1 && columnDifference == 1);
+            return false;
         }
 
         public bool CanMove(IBoardLocation source, IBoardLocation destination, IChessState gameState)
         {
-            if (!CanMove(source, destination, false))
-            {
-                return false;
-            }
+            //if (!CanMove(source, destination, false))
+            //{
+            //    return false;
+            //}
 
-            IPiece pieceAtDestination = gameState.GetPieceAt(destination);
-            if (pieceAtDestination != null && pieceAtDestination.Color == this.Color)
-            {
-                return false; //Cannot move to a square occupied by the same color piece.
-            }
-            return !gameState.DoesMovePutKingInCheck(this.Color, source, destination);
+            //IPiece pieceAtDestination = gameState.GetPieceAt(destination);
+            //if (pieceAtDestination != null && pieceAtDestination.Color == this.Color)
+            //{
+            //    return false; //Cannot move to a square occupied by the same color piece.
+            //}
+            //return !gameState.DoesMovePutKingInCheck(this.Color, source, destination);
 
+            int rowDifference = Math.Abs(source.Row - destination.Row);
+            int columnDifference = Math.Abs(source.Column - destination.Column);
 
-
+            return (rowDifference == 1 && columnDifference == 0) ||
+                   (rowDifference == 0 && columnDifference == 1) ||
+                   (rowDifference == 1 && columnDifference == 1);
         }
     }
 }
