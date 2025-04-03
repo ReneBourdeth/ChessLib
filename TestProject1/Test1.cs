@@ -196,7 +196,7 @@ namespace TestProject1
         }
 
         [TestMethod]
-        public void T10_queenCanMove()
+        public void T11_queenCanMove()
         {
             IPiece myQueen = new Queen(Color.White);
 
