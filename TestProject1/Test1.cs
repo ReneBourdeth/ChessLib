@@ -142,6 +142,21 @@ namespace TestProject1
         }
 
         [TestMethod]
+        public void T07_bishopCanMove()
+        {
+            IPiece myBishop = new Bishop(Color.White);
+
+            IBoardLocation source = new ChessBoardLocation(4, 3, "d4");
+            IBoardLocation destination1 = new ChessBoardLocation(4, 7, "h4");
+            IBoardLocation destination2 = new ChessBoardLocation(1, 3, "d1");
+            IBoardLocation invalidDestination = new ChessBoardLocation(2, 5, "f2");
+
+            Assert.IsTrue(myBishop.CanMove(source, destination1, false));
+            Assert.IsTrue(myBishop.CanMove(source, destination2, false));
+            Assert.IsFalse(myBishop.CanMove(source, invalidDestination, false));
+        }
+
+        [TestMethod]
         public void T08_createKnight()
         {
             IPiece myKnight = new Knight(Color.White);
@@ -154,6 +169,21 @@ namespace TestProject1
         }
 
         [TestMethod]
+        public void T09_knightCanMove()
+        {
+            IPiece myKnight = new Knight(Color.White);
+
+            IBoardLocation source = new ChessBoardLocation(4, 3, "d4");
+            IBoardLocation destination1 = new ChessBoardLocation(4, 7, "h4");
+            IBoardLocation destination2 = new ChessBoardLocation(1, 3, "d1");
+            IBoardLocation invalidDestination = new ChessBoardLocation(2, 5, "f2");
+
+            Assert.IsTrue(myKnight.CanMove(source, destination1, false));
+            Assert.IsTrue(myKnight.CanMove(source, destination2, false));
+            Assert.IsFalse(myKnight.CanMove(source, invalidDestination, false));
+        }
+
+        [TestMethod]
         public void T10_createQueen()
         {
             IPiece myQueen = new Queen(Color.White);
@@ -163,6 +193,21 @@ namespace TestProject1
             IPiece myOtherQueen = new Queen(Color.Black);
             Assert.AreEqual(Color.Black, myOtherQueen.Color);
             Assert.AreEqual("q", myOtherQueen.Abbreviation);
+        }
+
+        [TestMethod]
+        public void T10_queenCanMove()
+        {
+            IPiece myQueen = new Queen(Color.White);
+
+            IBoardLocation source = new ChessBoardLocation(4, 3, "d4");
+            IBoardLocation destination1 = new ChessBoardLocation(4, 7, "h4");
+            IBoardLocation destination2 = new ChessBoardLocation(1, 3, "d1");
+            IBoardLocation invalidDestination = new ChessBoardLocation(2, 5, "f2");
+
+            Assert.IsTrue(myQueen.CanMove(source, destination1, false));
+            Assert.IsTrue(myQueen.CanMove(source, destination2, false));
+            Assert.IsFalse(myQueen.CanMove(source, invalidDestination, false));
         }
 
     }
