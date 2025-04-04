@@ -9,9 +9,12 @@ namespace ChessLib
 {
     public class King : IPiece
     {
+        public bool HasMoved { get; set; }
+
         public King(Color kingColor)
         {
             Color = kingColor;
+            HasMoved = false; 
             if (Color == Color.Black)
             {
                 Abbreviation = "k";
