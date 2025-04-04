@@ -9,10 +9,20 @@ namespace ChessLib
 {
     public class King : IPiece
     {
+        public bool HasMoved { get; set; }
+
         public King(Color kingColor)
         {
             Color = kingColor;
-            Abbreviation = Color == Color.Black ? "k" : "K";
+            HasMoved = false; 
+            if (Color == Color.Black)
+            {
+                Abbreviation = "k";
+            }
+            else
+            {
+                Abbreviation = "K";
+            }
         }
 
         public Color Color { get;}

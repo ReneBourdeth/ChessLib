@@ -9,9 +9,11 @@ namespace ChessLib
 {
     public class Rook : IPiece
     {
+        public bool HasMoved {  get; set; } 
         public Rook(Color rookColor)
         {
             Color = rookColor;
+            HasMoved = false;
             Abbreviation = Color == Color.Black ? "r" : "R";
         }
 

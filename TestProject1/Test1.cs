@@ -210,5 +210,14 @@ namespace TestProject1
             Assert.IsFalse(myQueen.CanMove(source, invalidDestination, false));
         }
 
+        [TestMethod]
+        public void T06_DoesMovePutKingInCheck()
+        {
+            var game = new ChessState(8, 8);
+            game.InitializeBoard();
+            game[7, 4] = new King(Color.White); // White king at e1
+            game[7, 7] = new Rook(Color.White); // White rook at h1
+            bool canCastle = game.CanCastleKingSide[0]; // Should return true
+        }
     }
 }
