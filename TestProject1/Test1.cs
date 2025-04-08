@@ -92,13 +92,16 @@ namespace TestProject1
         {
             IPiece myRook = new Rook(Color.White);
 
-            IBoardLocation source = new ChessBoardLocation(4, 3, "d4");
-            IBoardLocation destination1 = new ChessBoardLocation(4, 7, "h4");
-            IBoardLocation destination2 = new ChessBoardLocation(1, 3, "d1");
+            IBoardLocation source = new ChessBoardLocation(0, 0, "a1");
+            IBoardLocation destination1 = new ChessBoardLocation(6, 0, "a6");
+            IBoardLocation destination2 = new ChessBoardLocation(0, 3, "d1");
             IBoardLocation invalidDestination = new ChessBoardLocation(2, 5, "f2");
 
+            //Rook can move vertically
             Assert.IsTrue(myRook.CanMove(source, destination1, false));
+            //Rook can move horizontally
             Assert.IsTrue(myRook.CanMove(source, destination2, false));
+            //Rook cant move in this postion
             Assert.IsFalse(myRook.CanMove(source, invalidDestination, false));
         }
 
@@ -146,10 +149,10 @@ namespace TestProject1
         {
             IPiece myBishop = new Bishop(Color.White);
 
-            IBoardLocation source = new ChessBoardLocation(4, 3, "d4");
-            IBoardLocation destination1 = new ChessBoardLocation(4, 7, "h4");
-            IBoardLocation destination2 = new ChessBoardLocation(1, 3, "d1");
-            IBoardLocation invalidDestination = new ChessBoardLocation(2, 5, "f2");
+            IBoardLocation source = new ChessBoardLocation(5, 3, "d5");
+            IBoardLocation destination1 = new ChessBoardLocation(8, 6, "g8");
+            IBoardLocation destination2 = new ChessBoardLocation(2, 0, "a2");
+            IBoardLocation invalidDestination = new ChessBoardLocation(5, 7, "h5");
 
             Assert.IsTrue(myBishop.CanMove(source, destination1, false));
             Assert.IsTrue(myBishop.CanMove(source, destination2, false));
@@ -211,13 +214,25 @@ namespace TestProject1
         }
 
         [TestMethod]
-        public void T06_DoesMovePutKingInCheck()
+        public void T12_DoesMovePutKingInCheck()
         {
             var game = new ChessState(8, 8);
             game.InitializeBoard();
             game[7, 4] = new King(Color.White); // White king at e1
             game[7, 7] = new Rook(Color.White); // White rook at h1
             bool canCastle = game.CanCastleKingSide[0]; // Should return true
+        }
+
+        [TestMethod]
+        public void T13_doesGetPieceGetPiece()
+        {
+            IPiece piece = new King(Color.White);
+            IBoardLocation destination1 = new ChessBoardLocation(7, 4, "h4");
+
+            var game = new ChessState(8, 8);
+            game[destination1] = piece;
+
+            Assert.AreEqual(piece, game.GetPieceAt(destination1));
         }
     }
 }

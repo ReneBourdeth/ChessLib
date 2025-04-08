@@ -111,7 +111,7 @@ namespace ChessLib
 
         public IPiece GetPieceAt(IBoardLocation destination)
         {
-            throw new NotImplementedException();
+            return _theBoard[destination.Row, destination.Column];
         }
 
         public bool DoesMovePutKingInCheck(Color color, IBoardLocation source, IBoardLocation destination)

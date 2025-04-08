@@ -20,16 +20,34 @@ namespace ChessLib
 
         public bool CanMove(IBoardLocation source, IBoardLocation destination, bool isCapture)
         {
-            return false;
+            int rowDifference = Math.Abs(destination.Row - source.Row);
+            int columnDifference = Math.Abs(destination.Column - source.Column);
+
+            return (rowDifference == 2 && columnDifference == 1)
+                    || (rowDifference == 1 && columnDifference == 2);
         }
 
         public bool CanMove(IBoardLocation source, IBoardLocation destination, IChessState gameState)
         {
-            int rowDifference = Math.Abs(destination.Row - source.Row);
-            int columnDifference = Math.Abs(destination.Column - source.Column);
+            bool isValid = false;
 
-            return (rowDifference == 2 && columnDifference == 1) 
-                    || (rowDifference == 1 && columnDifference == 2);
+            //Basic move check
+            if (CanMove(source, destination, false))
+            {
+                var destinationPiece = gameState.GetPieceAt(destination);
+
+                if (destinationPiece == null)
+                {
+                    //Empty square
+                    isValid = CanMove(source, destination, false);
+                }
+                else if(destinationPiece.Color != this.Color)
+                {
+                    //Capture enemy piece
+                    isValid = CanMove(source, destination, false);
+                }
+            }
+            return isValid;
         }
     }
 }
