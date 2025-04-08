@@ -64,10 +64,35 @@ namespace TestProject1
             //Assert.IsFalse(myKing.CanMove(source, new ChessBoardLocation(3, 3, "d3"), gameStateInCheck));
         }
 
+        [TestMethod]
+        public void T02_kingCanCapture()
+        {
+            var tempState = new ChessState(8, 8);
+            IPiece myKing = new King(Color.White);
+            IPiece friendPawn = new Pawn(Color.White);
+            IPiece enemyKing = new King(Color.Black);
 
+            IBoardLocation source1 = new ChessBoardLocation(4, 3, "d4");
+            IBoardLocation source2 = new ChessBoardLocation(4, 2, "c4");
+            IBoardLocation destination = new ChessBoardLocation(3, 4, "e5");
+
+            //Added myKing to the chessboard
+            tempState[source1] = myKing;
+            //Added enemyKing to the chessboard
+            tempState[destination] = enemyKing;
+
+            //The king can capture an enemy king
+            Assert.IsTrue(myKing.CanMove(source1, destination, tempState));
+
+            //Added friendPawn to the chessBoard
+            tempState[source2] = friendPawn;
+
+            //The king cant capture a friend pawn
+            Assert.IsFalse(myKing.CanMove(source1, source2, tempState));
+        }
 
         [TestMethod]
-        public void T02_createRook()
+        public void T03_createRook()
         {
             IPiece myRook = new Rook(Color.White);
             Assert.AreEqual(Color.White, myRook.Color);
@@ -79,7 +104,7 @@ namespace TestProject1
         }
 
         [TestMethod]
-        public void T03_rookCanMove()
+        public void T04_rookCanMove()
         {
             var tempState = new ChessState(8, 8);
             IPiece myRook = new Rook(Color.White);
@@ -108,7 +133,7 @@ namespace TestProject1
         }
 
         [TestMethod]
-        public void T04_rookCanCapture()
+        public void T05_rookCanCapture()
         {
             var tempState = new ChessState(8,8);
             IPiece myRook = new Rook(Color.White);
@@ -135,7 +160,7 @@ namespace TestProject1
         }
 
         [TestMethod]
-        public void T05_createPawn()
+        public void T06_createPawn()
         {
             IPiece myPawn = new Pawn(Color.White);
             Assert.AreEqual(Color.White, myPawn.Color);
@@ -147,7 +172,7 @@ namespace TestProject1
         }
 
         [TestMethod]
-        public void T06_pawnCanMove()
+        public void T07_pawnCanMove()
         {
             IPiece myPawn = new Pawn(Color.White);
 
@@ -162,7 +187,7 @@ namespace TestProject1
         }
 
         [TestMethod]
-        public void T07_createBishop()
+        public void T08_createBishop()
         {
             IPiece myBishop = new Bishop(Color.White);
             Assert.AreEqual(Color.White, myBishop.Color);
@@ -174,7 +199,7 @@ namespace TestProject1
         }
 
         [TestMethod]
-        public void T08_bishopCanMove()
+        public void T09_bishopCanMove()
         {
             IPiece myBishop = new Bishop(Color.White);
 
@@ -189,7 +214,7 @@ namespace TestProject1
         }
 
         [TestMethod]
-        public void T09_createKnight()
+        public void T10_createKnight()
         {
             IPiece myKnight = new Knight(Color.White);
             Assert.AreEqual(Color.White, myKnight.Color);
@@ -201,7 +226,7 @@ namespace TestProject1
         }
 
         [TestMethod]
-        public void T10_knightCanMove()
+        public void T11_knightCanMove()
         {
             IPiece myKnight = new Knight(Color.White);
 
@@ -216,7 +241,7 @@ namespace TestProject1
         }
 
         [TestMethod]
-        public void T11_createQueen()
+        public void T12_createQueen()
         {
             IPiece myQueen = new Queen(Color.White);
             Assert.AreEqual(Color.White, myQueen.Color);
@@ -228,22 +253,70 @@ namespace TestProject1
         }
 
         [TestMethod]
-        public void T12_queenCanMove()
+        public void T13_queenCanMove()
         {
+            var tempState = new ChessState(8, 8);
             IPiece myQueen = new Queen(Color.White);
+            IPiece friendPawn = new Pawn(Color.White);
 
-            IBoardLocation source = new ChessBoardLocation(4, 3, "d4");
-            IBoardLocation destination1 = new ChessBoardLocation(4, 7, "h4");
-            IBoardLocation destination2 = new ChessBoardLocation(1, 3, "d1");
-            IBoardLocation invalidDestination = new ChessBoardLocation(2, 5, "f2");
+            // Create the source at d4 (row = 4, column = 3)
+            int sourceRow = 4;
+            int sourceColumn = 3;
 
-            Assert.IsTrue(myQueen.CanMove(source, destination1, false));
-            Assert.IsTrue(myQueen.CanMove(source, destination2, false));
-            Assert.IsFalse(myQueen.CanMove(source, invalidDestination, false));
+            IBoardLocation source = new ChessBoardLocation(sourceRow, sourceColumn, "d4");
+            IBoardLocation friendDestination = new ChessBoardLocation(sourceRow + 1, sourceColumn + 1, "e3");
+
+            //Add additional tests
+            // Test basic valid moves (using CanMove with isCapture)
+            Assert.IsTrue(myQueen.CanMove(source, new ChessBoardLocation(0, 3, "d8"), false)); // Up
+            Assert.IsTrue(myQueen.CanMove(source, new ChessBoardLocation(7, 3, "d1"), false)); // Down
+            Assert.IsTrue(myQueen.CanMove(source, new ChessBoardLocation(4, 0, "a4"), false)); // Left
+            Assert.IsTrue(myQueen.CanMove(source, new ChessBoardLocation(4, 7, "h4"), false)); // Right
+            Assert.IsTrue(myQueen.CanMove(source, new ChessBoardLocation(1, 0, "a7"), false)); // Up-Left
+            Assert.IsTrue(myQueen.CanMove(source, new ChessBoardLocation(0, 7, "h8"), false)); // Up-Right
+            Assert.IsTrue(myQueen.CanMove(source, new ChessBoardLocation(7, 0, "a1"), false)); // Down-Left
+            Assert.IsTrue(myQueen.CanMove(source, new ChessBoardLocation(7, 6, "g1"), false)); // Down-Right
+
+            // Test invalid moves
+            Assert.IsFalse(myQueen.CanMove(source, new ChessBoardLocation(5, 2, "b3"), false)); // 2 squares left 1 square down
+            Assert.IsFalse(myQueen.CanMove(source, new ChessBoardLocation(2, 4, "e6"), false)); // 2 squares up 1 square right
+
+            // Test game-state logic (using CanMove with IChessState)
+            // Case 1: Destination has same-color piece
+            tempState[source] = myQueen; //Added myQueen to the chessboard
+            tempState[friendDestination] = friendPawn; //Added friendPawn to the chessboard
+            // Queen cant move if a friend piece is blocking its path
+            Assert.IsFalse(myQueen.CanMove(source, friendDestination, tempState));
         }
 
         [TestMethod]
-        public void T13_DoesMovePutKingInCheck()
+        public void T14_queenCanCapture()
+        {
+            var tempState = new ChessState(8, 8);
+            IPiece myQueen = new King(Color.White);
+            IPiece friendPawn = new Pawn(Color.White);
+            IPiece enemyQueen = new King(Color.Black);
+
+            IBoardLocation source1 = new ChessBoardLocation(4, 3, "d4");
+            IBoardLocation source2 = new ChessBoardLocation(2, 5, "f6");
+            IBoardLocation destination = new ChessBoardLocation(4, 0, "a4");
+
+            // Added myQueen to the chessboard
+            tempState[source1] = myQueen;
+            // Added enemyQueen to the chessboard
+            tempState[destination] = enemyQueen;
+
+            // The queen can capture an enemy queen
+            Assert.IsTrue(myQueen.CanMove(source1, destination, tempState));
+
+            // Added friendPawn to the chessBoard
+            tempState[source2] = friendPawn;
+
+            // The queen cant capture a friend pawn
+            Assert.IsFalse(myQueen.CanMove(source1, source2, tempState));
+        }
+        [TestMethod]
+        public void T15_DoesMovePutKingInCheck()
         {
             var game = new ChessState(8, 8);
             game.InitializeBoard();
@@ -253,7 +326,7 @@ namespace TestProject1
         }
 
         [TestMethod]
-        public void T14_doesGetPieceGetPiece()
+        public void T16_doesGetPieceGetPiece()
         {
             IPiece piece = new King(Color.White);
             IBoardLocation destination1 = new ChessBoardLocation(7, 4, "h4");
