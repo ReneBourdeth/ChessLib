@@ -1,6 +1,5 @@
 ﻿// Use this to get the color class.
 using System.Drawing;
-using System.Net.NetworkInformation;
 using ChessLib;
 
 namespace TestProject1
@@ -245,20 +244,59 @@ namespace TestProject1
         [TestMethod]
         public void T10_bishopCanMove()
         {
+            var tempState = new ChessState(8, 8);
             IPiece myBishop = new Bishop(Color.White);
+            IPiece friendPawn = new Pawn(Color.White);
 
-            IBoardLocation source = new ChessBoardLocation(5, 3, "d5");
-            IBoardLocation destination1 = new ChessBoardLocation(8, 6, "g8");
-            IBoardLocation destination2 = new ChessBoardLocation(2, 0, "a2");
+            IBoardLocation source = new ChessBoardLocation(2, 0, "c1");
+            IBoardLocation destination1 = new ChessBoardLocation(4, 2, "e3");
+            IBoardLocation destination2 = new ChessBoardLocation(3, 1, "d2");
             IBoardLocation invalidDestination = new ChessBoardLocation(5, 7, "h5");
 
+            //Bishop can move diagonally
             Assert.IsTrue(myBishop.CanMove(source, destination1, false));
-            Assert.IsTrue(myBishop.CanMove(source, destination2, false));
+            //Bishop cant move to this position
             Assert.IsFalse(myBishop.CanMove(source, invalidDestination, false));
+
+            //Added myRook to the chessboard
+            tempState[source] = myBishop;
+            //Added friendPawn to the chessboard
+            tempState[destination2] = friendPawn;
+
+            //Bishop cant move if a friend piece is blocking its path
+            Assert.IsFalse(myBishop.CanMove(source, destination1, tempState));
         }
 
         [TestMethod]
-        public void T11_createKnight()
+        public void T09_bishopCanCapture()
+        {
+            var tempState = new ChessState(8, 8);
+
+            IPiece myBishop = new Bishop(Color.White);
+            IPiece friendBishop = new Bishop(Color.White);
+            IPiece enemyBishop = new Bishop(Color.Black);
+
+            IBoardLocation source1 = new ChessBoardLocation(2, 0, "c1");
+            IBoardLocation source2 = new ChessBoardLocation(4, 2, "e3");
+            IBoardLocation destination = new ChessBoardLocation(3, 1, "d2");
+
+            //Added myBishop to the chessboard
+            tempState[source1] = myBishop;
+            //Added enemyRook to the chessboard
+            tempState[destination] = enemyBishop;
+
+            //The Bishop can capture an enemy rook
+            Assert.IsTrue(myBishop.CanMove(source1, destination, tempState));
+
+            //Added friendBishop to the chessBoard
+            tempState[source2] = friendBishop;
+
+            //The rook cant capture a friend rook
+            Assert.IsFalse(myBishop.CanMove(source1, source2, tempState));
+        }
+
+        [TestMethod]
+        public void T10_createKnight()
         {
             IPiece myKnight = new Knight(Color.White);
             Assert.AreEqual(Color.White, myKnight.Color);
@@ -293,6 +331,33 @@ namespace TestProject1
 
             //The Knight can jump pieces
             Assert.IsTrue(myKnight.CanMove(source1, destination, tempState));
+        }
+
+        [TestMethod]
+        public void T12_knightCanCapture()
+        {
+            var tempState = new ChessState(8, 8);
+            IPiece myKnight = new Knight(Color.White);
+            IPiece friendKnight = new Knight(Color.White);
+            IPiece enemyKnight = new Knight(Color.Black);
+
+            IBoardLocation source1 = new ChessBoardLocation(1, 0, "b1");
+            IBoardLocation source2 = new ChessBoardLocation(3, 1, "d2");
+            IBoardLocation destination = new ChessBoardLocation(2, 2, "c3");
+
+            //Added myKnight to the chessboard
+            tempState[source1] = myKnight;
+            //Added enemyKnight to the chessboard
+            tempState[destination] = enemyKnight;
+
+            //The Knight can capture an enemy piece
+            Assert.IsTrue(myKnight.CanMove(source1, destination, tempState));
+
+            //Added friendPawn to the chessboard
+            tempState[source2] = friendKnight;
+
+            //The Knight cant capture an friend piece
+            Assert.IsFalse(myKnight.CanMove(source1, source2, tempState));
         }
 
         [TestMethod]
