@@ -268,7 +268,7 @@ namespace TestProject1
         }
 
         [TestMethod]
-        public void T09_bishopCanCapture()
+        public void T11_bishopCanCapture()
         {
             var tempState = new ChessState(8, 8);
 
@@ -296,7 +296,7 @@ namespace TestProject1
         }
 
         [TestMethod]
-        public void T10_createKnight()
+        public void T12_createKnight()
         {
             IPiece myKnight = new Knight(Color.White);
             Assert.AreEqual(Color.White, myKnight.Color);
@@ -308,7 +308,7 @@ namespace TestProject1
         }
 
         [TestMethod]
-        public void T12_knightCanMove()
+        public void T13_knightCanMove()
         {
             var tempState = new ChessState(8, 8);
             IPiece myKnight = new Knight(Color.White);
@@ -334,7 +334,7 @@ namespace TestProject1
         }
 
         [TestMethod]
-        public void T12_knightCanCapture()
+        public void T14_knightCanCapture()
         {
             var tempState = new ChessState(8, 8);
             IPiece myKnight = new Knight(Color.White);
@@ -361,7 +361,7 @@ namespace TestProject1
         }
 
         [TestMethod]
-        public void T13_createQueen()
+        public void T15_createQueen()
         {
             IPiece myQueen = new Queen(Color.White);
             Assert.AreEqual(Color.White, myQueen.Color);
@@ -373,7 +373,7 @@ namespace TestProject1
         }
 
         [TestMethod]
-        public void T14_queenCanMove()
+        public void T16_queenCanMove()
         {
             var tempState = new ChessState(8, 8);
             IPiece myQueen = new Queen(Color.White);
@@ -410,7 +410,7 @@ namespace TestProject1
         }
 
         [TestMethod]
-        public void T15_queenCanCapture()
+        public void T17_queenCanCapture()
         {
             var tempState = new ChessState(8, 8);
             IPiece myQueen = new Queen(Color.White);
@@ -437,7 +437,7 @@ namespace TestProject1
         }
 
         [TestMethod]
-        public void T16_DoesMovePutKingInCheck()
+        public void T18_DoesMovePutKingInCheck()
         {
             var game = new ChessState(8, 8);
             game.InitializeBoard();
@@ -447,7 +447,7 @@ namespace TestProject1
         }
 
         [TestMethod]
-        public void T17_doesGetPieceGetPiece()
+        public void T19_doesGetPieceGetPiece()
         {
             IPiece piece = new King(Color.White);
             IBoardLocation destination1 = new ChessBoardLocation(7, 4, "h4");

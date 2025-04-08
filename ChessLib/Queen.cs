@@ -90,16 +90,6 @@ namespace ChessLib
                 }
             }
             return isValid;
-
-
-
-
-
-
-
-
-
-            
         }
     }
 }
