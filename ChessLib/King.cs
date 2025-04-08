@@ -31,29 +31,53 @@ namespace ChessLib
 
         public bool CanMove(IBoardLocation source, IBoardLocation destination, bool isCapture)
         {
-            return false;
+            int rowDifference = Math.Abs(source.Row - destination.Row);
+            int columnDifference = Math.Abs(source.Column - destination.Column);
+
+
+            return ((rowDifference < 2 && rowDifference > -2) && (columnDifference < 2 && columnDifference > -2));
         }
 
         public bool CanMove(IBoardLocation source, IBoardLocation destination, IChessState gameState)
         {
-            //if (!CanMove(source, destination, false))
-            //{
-            //    return false;
-            //}
+            bool isValid = false;
+            
+            if (CanMove(source, destination, false))
+            {
 
-            //IPiece pieceAtDestination = gameState.GetPieceAt(destination);
-            //if (pieceAtDestination != null && pieceAtDestination.Color == this.Color)
-            //{
-            //    return false; //Cannot move to a square occupied by the same color piece.
-            //}
-            //return !gameState.DoesMovePutKingInCheck(this.Color, source, destination);
+                int rowDifference = Math.Abs(source.Row - destination.Row);
+                int columnDifference = Math.Abs(source.Column - destination.Column);
 
-            int rowDifference = Math.Abs(source.Row - destination.Row);
-            int columnDifference = Math.Abs(source.Column - destination.Column);
+                bool pathIsClear = true;
+                var destinationPiece = gameState.GetPieceAt(destination);
 
-            return (rowDifference == 1 && columnDifference == 0) ||
-                   (rowDifference == 0 && columnDifference == 1) ||
-                   (rowDifference == 1 && columnDifference == 1);
+
+                // checks if new destination is empty or occupied by a piece of the color 
+                if (gameState.GetPieceAt(destination) != null)
+                {
+                    if (gameState.GetPieceAt(destination).Color == this.Color)
+                    {
+                        pathIsClear = false;
+                    }
+                }
+
+                if (pathIsClear)
+                {
+                    if (destinationPiece == null)
+                    {
+                        // Empty square
+                        isValid = CanMove(source, destination, false);
+                    }
+                    else if (destinationPiece.Color != this.Color)
+                    {
+                        // Capture enemy piece
+                        isValid = CanMove(source, destination, true);
+                    }
+                }
+
+            
+            }
+            return isValid;
         }
     }
 }
