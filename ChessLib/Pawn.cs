@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
+﻿
 
 ////namespace ChessLib
 ////{
@@ -160,7 +154,13 @@ using System.Threading.Tasks;
 //    }
 //}
 
+using System;
+using System.Collections.Generic;
 using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 using ChessLib;
 
 public class Pawn : IPiece
@@ -213,3 +213,4 @@ public class Pawn : IPiece
         return CanMove(from, to, isCapture);
     }
 }
+//added comment
