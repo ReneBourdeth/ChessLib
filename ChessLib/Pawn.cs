@@ -34,7 +34,7 @@ namespace ChessLib
              */
 
             int RowDifference = destination.Row - source.Row;
-            int ColDifference = destination.Col - destination.Col;
+            int ColDifference = destination.Col - source.Col;
             IPiece DestinationPiece = state[destination];
 
             bool result = false;
