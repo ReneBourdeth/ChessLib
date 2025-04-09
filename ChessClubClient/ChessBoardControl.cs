@@ -177,7 +177,7 @@ namespace ChessControl
 
                     _movingPieceStatus.SelectPiece(row, column,
                         _chessState[row, column],
-                        _pieceBitmaps[_chessState[row, column].Abbreviation],
+                        _pieceBitmaps[_chessState[row, column]._abrev],
                         new Point(e.X, e.Y));
                 }
             }
@@ -285,7 +285,7 @@ namespace ChessControl
                     && !_movingPieceStatus.IsMoving(row, column))
                     {
                         graphics.DrawImage(
-                            _pieceBitmaps[_chessState[row, column].Abbreviation],
+                            _pieceBitmaps[_chessState[row, column]._abrev],
                             column, row, 1, 1);
                     }
                 }

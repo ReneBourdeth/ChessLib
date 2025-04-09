@@ -1,38 +1,24 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Drawing;
 
 namespace ChessLib
 {
     public class King : IPiece
     {
-        public bool HasMoved { get; set; }
+        public Color  _color { get; }
+        public string _abrev { get; }
+        public bool HasMoved {  get; set; }
 
-        public King(Color kingColor)
+        public King(Color color)
         {
-            Color = kingColor;
-            HasMoved = false; 
-            if (Color == Color.Black)
-            {
-                Abbreviation = "k";
-            }
-            else
-            {
-                Abbreviation = "K";
-            }
+            _color = color;
+            HasMoved = false;
+            _abrev = _color == Color.Black ? "k" : "K";
         }
-
-        public Color Color { get;}
-
-        public string Abbreviation{ get;}
 
         public bool CanMove(IBoardLocation source, IBoardLocation destination, bool isCapture)
         {
             int rowDifference = Math.Abs(source.Row - destination.Row);
-            int columnDifference = Math.Abs(source.Column - destination.Column);
+            int columnDifference = Math.Abs(source.Col - destination.Col);
 
 
             return ((rowDifference < 2 && rowDifference > -2) && (columnDifference < 2 && columnDifference > -2));
@@ -46,7 +32,7 @@ namespace ChessLib
             {
 
                 int rowDifference = Math.Abs(source.Row - destination.Row);
-                int columnDifference = Math.Abs(source.Column - destination.Column);
+                int columnDifference = Math.Abs(source.Col - destination.Col);
 
                 bool pathIsClear = true;
                 var destinationPiece = gameState.GetPieceAt(destination);
@@ -55,7 +41,7 @@ namespace ChessLib
                 // checks if new destination is empty or occupied by a piece of the color 
                 if (gameState.GetPieceAt(destination) != null)
                 {
-                    if (gameState.GetPieceAt(destination).Color == this.Color)
+                    if (gameState.GetPieceAt(destination)._color == this._color)
                     {
                         pathIsClear = false;
                     }
@@ -68,7 +54,7 @@ namespace ChessLib
                         // Empty square
                         isValid = CanMove(source, destination, false);
                     }
-                    else if (destinationPiece.Color != this.Color)
+                    else if (destinationPiece._color != this._color)
                     {
                         // Capture enemy piece
                         isValid = CanMove(source, destination, true);

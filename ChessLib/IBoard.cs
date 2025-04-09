@@ -10,16 +10,11 @@ namespace ChessLib
     {
         public interface IBoard
         {
-            int NRows
-            {
-                get;
-            }
-            int NColumns
-            {
-                get;
-            }
+            int NRows    { get; }
+            int NColumns { get; }
+
             IBoardLocation this[int row, int column] { get; }
-            IBoardLocation this[string squareName] { get; }
+            IBoardLocation this[string squareName]   { get; }
         }
     }
 }

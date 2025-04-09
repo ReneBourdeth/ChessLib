@@ -8,30 +8,20 @@ namespace ChessLib
 {
     public class ChessBoardLocation : IBoardLocation
     {
-        public ChessBoardLocation(int row, int column, string name)
-        {
-            Row = row;
-            Column = column;
-            Name = name;
-        }
+        public string Name { get; }
+        public   int  Row  { get; }
+        public   int  Col  { get; }
 
-        public int Row
+        public ChessBoardLocation(int row, int col, string name)
         {
-            get;
-        }
-        public int Column
-        {
-            get;
-        }
-        public string Name
-        {
-            get;
+            Row  = row;
+            Col  = col;
+            Name = name;
         }
 
         public bool Equals(IBoardLocation? other)
         {
-            return other != null && Row.Equals(other.Row) &&
-                Column.Equals(other.Column);
+            return (other != null) && (Row.Equals(other.Row) && Col.Equals(other.Col));
         }
     }
 }

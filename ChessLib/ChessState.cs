@@ -29,7 +29,7 @@ namespace ChessLib
             }
         }
         //Implemented IPiece method with location
-        public IPiece this[IBoardLocation location] { get => _theBoard[location.Row, location.Column]; set => _theBoard[location.Row, location.Column] = value; }
+        public IPiece this[IBoardLocation location] { get => _theBoard[location.Row, location.Col]; set => _theBoard[location.Row, location.Col] = value; }
         //Implemented IPiece method with squarename conversion
         public IPiece this[string squareName]
         {
@@ -68,7 +68,7 @@ namespace ChessLib
             var rook = _theBoard[row, 7] as Rook;      // Kingside Rook at column 7 (h1/h8)
 
             // Check if king/rook exist, match color, and haven't moved
-            if (king == null || rook == null || king.Color != color || rook.Color != color)
+            if (king == null || rook == null || king._color != color || rook._color != color)
                 return false;
             if (king.HasMoved || rook.HasMoved)
                 return false;
@@ -111,7 +111,7 @@ namespace ChessLib
 
         public IPiece GetPieceAt(IBoardLocation destination)
         {
-            return _theBoard[destination.Row, destination.Column];
+            return _theBoard[destination.Row, destination.Col];
         }
 
         public bool DoesMovePutKingInCheck(Color color, IBoardLocation source, IBoardLocation destination)

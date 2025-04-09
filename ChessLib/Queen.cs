@@ -1,32 +1,26 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Drawing;
 
 namespace ChessLib
 {
     public class Queen : IPiece
     {
-        public Queen(Color queenColor)
+        public Color  _color { get; }
+        public string _abrev { get; }
+
+        public Queen(Color color)
         {
-            Color = queenColor;
-            Abbreviation = Color == Color.Black ? "q" : "Q";
+            _color = color;
+            _abrev = _color == Color.Black ? "q" : "Q";
         }
-
-        public Color Color{ get; }
-
-        public string Abbreviation{ get;}
 
         public bool CanMove(IBoardLocation source, IBoardLocation destination, bool isCapture)
         {
             int rowDifference = Math.Abs(source.Row - destination.Row);
-            int columnDifference = Math.Abs(source.Column - destination.Column);
+            int columnDifference = Math.Abs(source.Col - destination.Col);
 
 
             return ((rowDifference > 0 && columnDifference > 0) && (rowDifference == columnDifference) ||             // Bishop movement
-                    (source.Row == destination.Row || source.Column == destination.Column));                          // Rook movement
+                    (source.Row == destination.Row || source.Col == destination.Col));                          // Rook movement
         }
 
         public bool CanMove(IBoardLocation source, IBoardLocation destination, IChessState gameState)
@@ -37,7 +31,7 @@ namespace ChessLib
             if (CanMove(source, destination, false))
             {
                 int rowDifference = Math.Abs(source.Row - destination.Row);
-                int columnDifference = Math.Abs(source.Column - destination.Column);
+                int columnDifference = Math.Abs(source.Col - destination.Col);
 
                 int rowStep = 0;
                 int colStep = 0;
@@ -45,21 +39,21 @@ namespace ChessLib
                 //Horizontal Movement
                 if (source.Row == destination.Row)
                 {
-                    colStep = destination.Column > source.Column ? 1 : -1;
+                    colStep = destination.Col > source.Col ? 1 : -1;
                 }
                 //Vertival movement
-                else if (source.Column == destination.Column)
+                else if (source.Col == destination.Col)
                 {
                     rowStep = destination.Row > source.Row ? 1 : -1;
                 }
 
                 int currentRow = source.Row + rowStep;
-                int currentColumn = source.Column + colStep;
+                int currentColumn = source.Col + colStep;
 
                 bool pathIsClear = true;
 
                 //Check for blocking pieces
-                while (currentRow != destination.Row || currentColumn != destination.Column)
+                while (currentRow != destination.Row || currentColumn != destination.Col)
                 {
                     var temp = new ChessBoardLocation(currentRow, currentColumn, "");
                     if (gameState.GetPieceAt(temp) != null)
@@ -81,7 +75,7 @@ namespace ChessLib
                         //Empty square
                         isValid = CanMove(source, destination, false);
                     }
-                    else if (destinationPiece.Color != this.Color)
+                    else if (destinationPiece._color != this._color)
                     {
 
                         //Capture enemy piece

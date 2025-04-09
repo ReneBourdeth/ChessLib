@@ -9,7 +9,7 @@ namespace ChessLib
     public interface IPlayer
     {
         string FirstName { get; }
-        string LastName { get; }
-        int Rating { get; }
+        string LastName  { get; }
+          int  Rating    { get; }
     }
 }
