@@ -35,13 +35,13 @@ namespace ChessLib
                 int columnDifference = Math.Abs(source.Col - destination.Col);
 
                 bool pathIsClear = true;
-                var destinationPiece = gameState.GetPieceAt(destination);
+                var destinationPiece = gameState[destination];
 
 
                 // checks if new destination is empty or occupied by a piece of the color 
-                if (gameState.GetPieceAt(destination) != null)
+                if (gameState[destination] != null)
                 {
-                    if (gameState.GetPieceAt(destination)._color == this._color)
+                    if (gameState[destination]._color == this._color)
                     {
                         pathIsClear = false;
                     }

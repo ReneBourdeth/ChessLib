@@ -29,7 +29,7 @@ namespace ChessLib
             //Basic move check
             if (CanMove(source, destination, false))
             {
-                var destinationPiece = gameState.GetPieceAt(destination);
+                var destinationPiece = gameState[destination];
 
                 if (destinationPiece == null)
                 {

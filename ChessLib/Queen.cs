@@ -56,7 +56,7 @@ namespace ChessLib
                 while (currentRow != destination.Row || currentColumn != destination.Col)
                 {
                     var temp = new ChessBoardLocation(currentRow, currentColumn, "");
-                    if (gameState.GetPieceAt(temp) != null)
+                    if (gameState[destination] != null)
                     {
                         pathIsClear = false;
                         break;
@@ -68,7 +68,7 @@ namespace ChessLib
 
                 if (pathIsClear)
                 {
-                    var destinationPiece = gameState.GetPieceAt(destination);
+                    var destinationPiece = gameState[destination];
 
                     if (destinationPiece == null)
                     {
