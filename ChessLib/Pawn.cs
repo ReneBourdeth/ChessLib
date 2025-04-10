@@ -21,17 +21,19 @@ namespace ChessLib
 
         public bool CanMove(IBoardLocation source, IBoardLocation destination, IChessState state)
         {
+            int moveDirection = 0; 
+            int startRow = 0;
 
-
-            /*
-               Difference = Source - Destination;
-
-            Row Difference = Destination.Row - Source.Row
-
-            Col Difference = Destination.Col - Source.Col
-
-
-             */
+            if (this._color == Color.Black)
+            {
+                moveDirection = 1;
+                startRow = 1;
+            }
+            else
+            {
+                moveDirection = -1;
+                startRow = 6;
+            }
 
             int RowDifference = destination.Row - source.Row;
             int ColDifference = destination.Col - source.Col;
@@ -41,10 +43,10 @@ namespace ChessLib
             //these are the rules for moving the pawn
      
             bool ColStaysTheSame = ColDifference == 0;
-            bool MovedOne = RowDifference == 1;
-            bool MovedTwo = RowDifference == 2;
+            bool MovedOne = RowDifference == (1 * moveDirection);
+            bool MovedTwo = RowDifference == (2 * moveDirection);
             bool destinationIsEmpty = DestinationPiece == null;
-            bool hasNotMoved = source.Row == 1;
+            bool hasNotMoved = source.Row == startRow;
 
             //if the column stays the same 
             if (ColStaysTheSame)
