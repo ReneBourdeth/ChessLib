@@ -6,7 +6,7 @@ namespace ChessLib
     {
         public Color  _color { get; }
         public string _abrev { get; }
-        public bool HasMoved {  get; set; }
+        public bool HasMoved { get; set; }
 
         public King(Color color)
         {

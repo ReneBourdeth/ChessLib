@@ -120,5 +120,21 @@ namespace ChessLib
         {
             throw new NotImplementedException();
         }
+
+        //--------------------------------------------------------||
+        //----[ Move Utility ]------------------------------------||
+        //--------------------------------------------------------||
+
+        internal bool MovementIsDiagonalAndClear()
+        {
+            bool result = false;
+            return result;
+        }
+
+        internal bool MovementIsHorizontalAndClear()
+        {
+            bool result = false;
+            return result;
+        }
     }
 }
