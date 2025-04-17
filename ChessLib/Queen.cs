@@ -36,30 +36,17 @@ namespace ChessLib
             //Basic move check
             if (CanMove(source, destination, false))
             {
-                int rowDifference = Math.Abs(source.Row - destination.Row);
-                int columnDifference = Math.Abs(source.Column - destination.Column);
-
-                int rowStep = 0;
-                int colStep = 0;
-
-                //Horizontal Movement
-                if (source.Row == destination.Row)
-                {
-                    colStep = destination.Column > source.Column ? 1 : -1;
-                }
-                //Vertival movement
-                else if (source.Column == destination.Column)
-                {
-                    rowStep = destination.Row > source.Row ? 1 : -1;
-                }
+                // Bishop 
+                int rowStep = destination.Row > source.Row ? 1 : -1;
+                int colStep = destination.Column > source.Column ? 1 : -1;
 
                 int currentRow = source.Row + rowStep;
                 int currentColumn = source.Column + colStep;
 
                 bool pathIsClear = true;
 
-                //Check for blocking pieces
-                while (currentRow != destination.Row || currentColumn != destination.Column)
+                //Check for blocking pieces diagonaly
+                while (currentRow != destination.Row && currentColumn != destination.Column)
                 {
                     var temp = new ChessBoardLocation(currentRow, currentColumn, "");
                     if (gameState.GetPieceAt(temp) != null)
@@ -72,7 +59,40 @@ namespace ChessLib
                     currentColumn += colStep;
                 }
 
-                if (pathIsClear)
+                // Rook
+                int rowStepR = 0;
+                int colStepR = 0;
+                bool pathIsClearR = true;
+
+                //Horizontal Movement
+                if (source.Row == destination.Row)
+                {
+                    colStepR = destination.Column > source.Column ? 1 : -1;
+                }
+                //Vertival movement
+                else if (source.Column == destination.Column)
+                {
+                    rowStepR = destination.Row > source.Row ? 1 : -1;
+                }
+
+                int currentRowR = source.Row + rowStepR;
+                int currentColumnR = source.Column + colStepR; 
+
+                //Check for blocking pieces horizontally or vertically
+                while (currentRowR != destination.Row || currentColumnR != destination.Column)
+                {
+                    var temp = new ChessBoardLocation(currentRowR, currentColumnR, "");
+                    if (gameState.GetPieceAt(temp) != null)
+                    {
+                        pathIsClearR = false;
+                        break;
+                    }
+
+                    currentRowR += rowStepR;
+                    currentColumnR += colStepR;
+                }
+
+                if (pathIsClear || pathIsClearR)
                 {
                     var destinationPiece = gameState.GetPieceAt(destination);
 
@@ -83,23 +103,12 @@ namespace ChessLib
                     }
                     else if (destinationPiece.Color != this.Color)
                     {
-
                         //Capture enemy piece
                         isValid = CanMove(source, destination, true);
                     }
                 }
             }
             return isValid;
-
-
-
-
-
-
-
-
-
-            
         }
     }
 }
