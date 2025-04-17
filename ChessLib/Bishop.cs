@@ -10,15 +10,14 @@ namespace ChessLib
 {
     public class Bishop : IPiece
     {
-        public Bishop(Color bishopColor)
+        public Color _color { get; }
+        public string _abrev { get; }
+
+        public Bishop(Color col)
         {
-            Color = bishopColor;
-            Abbreviation = Color == Color.Black ? "b" : "B";
+            _color = col;
+            _abrev = _color == Color.Black ? "b" : "B";
         }
-
-        public Color Color { get; }
-
-        public string Abbreviation { get; }
 
         public bool CanMove(IBoardLocation source, IBoardLocation destination, bool isCapture)
         {
@@ -66,7 +65,7 @@ namespace ChessLib
                         //Empty square
                         isValid = CanMove(source, destination, false);
                     }
-                    else if (destinationPiece._color != this.Color)
+                    else if (destinationPiece._color != this._color)
                     {
 
                         //Capture enemy piece
