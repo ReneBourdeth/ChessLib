@@ -23,7 +23,7 @@ namespace ChessLib
         public bool CanMove(IBoardLocation source, IBoardLocation destination, bool isCapture)
         {
             int rowDifference = Math.Abs(source.Row - destination.Row);
-            int columnDifference = Math.Abs(source.Column - destination.Column);
+            int columnDifference = Math.Abs(source.Col - destination.Col);
 
             return (rowDifference > 0 && columnDifference > 0) && (rowDifference == columnDifference);
         }
@@ -36,15 +36,15 @@ namespace ChessLib
             if(CanMove(source, destination, false))
             {
                 int rowStep = destination.Row > source.Row ? 1 : -1;
-                int colStep = destination.Column > source.Column ? 1 : -1;
+                int colStep = destination.Col > source.Col ? 1 : -1;
 
                 int currentRow = source.Row + rowStep;
-                int currentColumn = source.Column + colStep;
+                int currentColumn = source.Col + colStep;
 
                 bool pathIsClear = true;
 
                 //Check for blocking pieces diagonaly
-                while (currentRow != destination.Row && currentColumn != destination.Column)
+                while (currentRow != destination.Row && currentColumn != destination.Col)
                 {
                     var temp = new ChessBoardLocation(currentRow, currentColumn, "");
                     if (gameState.GetPieceAt(temp) != null)
@@ -66,7 +66,7 @@ namespace ChessLib
                         //Empty square
                         isValid = CanMove(source, destination, false);
                     }
-                    else if (destinationPiece.Color != this.Color)
+                    else if (destinationPiece._color != this.Color)
                     {
 
                         //Capture enemy piece
