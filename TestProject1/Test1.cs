@@ -398,7 +398,7 @@ namespace TestProject1
             Assert.IsTrue(myQueen.CanMove(source, new ChessBoardLocation(7, 6, "g1"), false)); // Down-Right
 
             // Test invalid moves
-            Assert.IsFalse(myQueen.CanMove(source, new ChessBoardLocation(5, 2, "b3"), false)); // 2 squares left 1 square down
+            Assert.IsFalse(myQueen.CanMove(source, new ChessBoardLocation(5, 1, "b3"), false)); // 2 squares left 1 square down
             Assert.IsFalse(myQueen.CanMove(source, new ChessBoardLocation(2, 4, "e6"), false)); // 2 squares up 1 square right
 
             // Test game-state logic (using CanMove with IChessState)
