@@ -42,13 +42,13 @@ namespace ChessLib
                 if ((rowDifference > 0 && columnDifference > 0) && (rowDifference == columnDifference)) 
                 {
                     int rowStep = destination.Row > source.Row ? 1 : -1;
-                    int colStep = destination.Column > source.Column ? 1 : -1;
+                    int colStep = destination.Col > source.Col ? 1 : -1;
 
                     currentRow = source.Row + rowStep;
-                    currentColumn = source.Column + colStep;
+                    currentColumn = source.Col + colStep;
 
                     //Check for blocking pieces diagonaly
-                    while (currentRow != destination.Row && currentColumn != destination.Column)
+                    while (currentRow != destination.Row && currentColumn != destination.Col)
                     {
                         var temp = new ChessBoardLocation(currentRow, currentColumn, "");
                         if (gameState.GetPieceAt(temp) != null)
@@ -63,7 +63,7 @@ namespace ChessLib
                 }
 
                 // Checks if movement is Rook movement
-                else if ((source.Row == destination.Row || source.Column == destination.Column)) 
+                else if ((source.Row == destination.Row || source.Col == destination.Col)) 
                 {
                     int rowStep = 0;
                     int colStep = 0;
@@ -71,19 +71,19 @@ namespace ChessLib
                     //Horizontal Movement
                     if (source.Row == destination.Row)
                     {
-                        colStep = destination.Column > source.Column ? 1 : -1;
+                        colStep = destination.Col > source.Col ? 1 : -1;
                     }
                     //Vertival movement
-                    else if (source.Column == destination.Column)
+                    else if (source.Col == destination.Col)
                     {
                         rowStep = destination.Row > source.Row ? 1 : -1;
                     }
 
                     currentRow = source.Row + rowStep;
-                    currentColumn = source.Column + colStep;
+                    currentColumn = source.Col + colStep;
 
                     //Check for blocking pieces
-                    while (currentRow != destination.Row || currentColumn != destination.Column)
+                    while (currentRow != destination.Row || currentColumn != destination.Col)
                     {
                         var temp = new ChessBoardLocation(currentRow, currentColumn, "");
                         if (gameState.GetPieceAt(temp) != null)

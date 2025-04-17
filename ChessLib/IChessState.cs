@@ -15,6 +15,8 @@ namespace ChessLib
         int nColumns   { get; set; }
         int  nRows     { get; set; }
 
+        bool WhiteToMove { get; set; }
+
         //Saving & Loading gameState from string 
         string GameStateString { get; set; }
 
@@ -22,9 +24,11 @@ namespace ChessLib
         IBoardLocation EnPassantSquare { get; set; }
         bool[] CanCastleKingSide { get; set; }
         bool[] CanCastleQueenSide { get; set; }
+        bool DoesMovePutKingInCheck(Color color, IBoardLocation source, IBoardLocation destination);
         //-------------------------------------------------||
 
         //----[ Board Accessors ]--------------------------||
+        IPiece GetPieceAt(IBoardLocation destination);
         IPiece this[IBoardLocation location] { get; set; }
         IPiece this[int row, int col]        { get; set; }
         IPiece this[string squareName]       { get; set; }
@@ -32,6 +36,8 @@ namespace ChessLib
 
         //----[ Move Checking ]----------------------------||
         bool CanMove(IBoardLocation source, IBoardLocation destination);
+        bool CanMove(IBoardLocation source, IBoardLocation destination,
+            IChessState state);
         //-------------------------------------------------||
     }
 }
