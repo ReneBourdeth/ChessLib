@@ -4,7 +4,7 @@ namespace ChessLib
 {
     public class Queen : IPiece
     {
-        public Color  _color { get; }
+        public Color _color { get; }
         public string _abrev { get; }
 
         public Queen(Color color)
@@ -33,37 +33,68 @@ namespace ChessLib
                 int rowDifference = Math.Abs(source.Row - destination.Row);
                 int columnDifference = Math.Abs(source.Col - destination.Col);
 
-                int rowStep = 0;
-                int colStep = 0;
-
-                //Horizontal Movement
-                if (source.Row == destination.Row)
-                {
-                    colStep = destination.Col > source.Col ? 1 : -1;
-                }
-                //Vertival movement
-                else if (source.Col == destination.Col)
-                {
-                    rowStep = destination.Row > source.Row ? 1 : -1;
-                }
-
-                int currentRow = source.Row + rowStep;
-                int currentColumn = source.Col + colStep;
-
                 bool pathIsClear = true;
 
-                //Check for blocking pieces
-                while (currentRow != destination.Row || currentColumn != destination.Col)
+                int currentRow;
+                int currentColumn;
+
+                // Checks if movement is Bishop movement
+                if ((rowDifference > 0 && columnDifference > 0) && (rowDifference == columnDifference))
                 {
-                    var temp = new ChessBoardLocation(currentRow, currentColumn, "");
-                    if (gameState[destination] != null)
+                    int rowStep = destination.Row > source.Row ? 1 : -1;
+                    int colStep = destination.Col > source.Col ? 1 : -1;
+
+                    currentRow = source.Row + rowStep;
+                    currentColumn = source.Col + colStep;
+
+                    //Check for blocking pieces diagonaly
+                    while (currentRow != destination.Row && currentColumn != destination.Col)
                     {
-                        pathIsClear = false;
-                        break;
+                        var temp = new ChessBoardLocation(currentRow, currentColumn, "");
+                        if (gameState.GetPieceAt(temp) != null)
+                        {
+                            pathIsClear = false;
+                            break;
+                        }
+
+                        currentRow += rowStep;
+                        currentColumn += colStep;
+                    }
+                }
+
+                // Checks if movement is Rook movement
+                else if ((source.Row == destination.Row || source.Col == destination.Col))
+                {
+                    int rowStep = 0;
+                    int colStep = 0;
+
+                    //Horizontal Movement
+                    if (source.Row == destination.Row)
+                    {
+                        colStep = destination.Col > source.Col ? 1 : -1;
+                    }
+                    //Vertival movement
+                    else if (source.Col == destination.Col)
+                    {
+                        rowStep = destination.Row > source.Row ? 1 : -1;
                     }
 
-                    currentRow += rowStep;
-                    currentColumn += colStep;
+                    currentRow = source.Row + rowStep;
+                    currentColumn = source.Col + colStep;
+
+                    //Check for blocking pieces
+                    while (currentRow != destination.Row || currentColumn != destination.Col)
+                    {
+                        var temp = new ChessBoardLocation(currentRow, currentColumn, "");
+                        if (gameState.GetPieceAt(temp) != null)
+                        {
+                            pathIsClear = false;
+                            break;
+                        }
+
+                        currentRow += rowStep;
+                        currentColumn += colStep;
+                    }
                 }
 
                 if (pathIsClear)

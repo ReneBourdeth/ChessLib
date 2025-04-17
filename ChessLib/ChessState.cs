@@ -12,18 +12,59 @@ namespace ChessLib
         private IPiece[,] _theBoard;
 
         public int MoveNumber { get; set; }
-        public int DrawCount  { get; set; }
-        public int nColumns   { get; set; }
-        public int  nRows     { get; set; }
+        public int DrawCount { get; set; }
+        public int nColumns { get; set; }
+        public int nRows { get; set; }
 
         //--------------------------------------------------------||
         //----[ Special Rules ]-----------------------------------||
         //--------------------------------------------------------||
 
         public IBoardLocation? EnPassantSquare { get; set; }
-
-        public bool[] CanCastleKingSide  { get; set; } = { false, false };
+        public bool WhiteToMove { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        public bool[] CanCastleKingSide { get; set; } = { false, false };
         public bool[] CanCastleQueenSide { get; set; } = { false, false };
+        public bool DoesMovePutKingInCheck(Color color, IBoardLocation source, IBoardLocation destination)
+        {
+            throw new NotImplementedException();
+        }
+
+        //Working on CanCastleKingSide currently
+        //public bool[] CanCastleKingSide
+        //{
+        //    get
+        //    {
+        //        return new bool[]
+        //        {
+        //    CanCastleKingSideForColor(Color.White),
+        //    CanCastleKingSideForColor(Color.Black)
+        //        };
+        //    }
+        //    set { }
+        //}
+
+        //private bool CanCastleKingSideForColor(Color color)
+        //{
+        //    int row = (color == Color.White) ? 7 : 0;  // White starts at row 7 (a1), Black at row 0 (a8)
+        //    var king = _theBoard[row, 4] as King;      // King starts at column 4 (e1/e8)
+        //    var rook = _theBoard[row, 7] as Rook;      // Kingside Rook at column 7 (h1/h8)
+
+        //    // Check if king/rook exist, match color, and haven't moved
+        //    if (king == null || rook == null || king.Color != color || rook.Color != color)
+        //        return false;
+        //    if (king.HasMoved || rook.HasMoved)
+        //        return false;
+
+        //    // Check if squares between king and rook are empty (columns 5 and 6)
+        //    for (int col = 5; col <= 6; col++)
+        //    {
+        //        if (_theBoard[row, col] != null)
+        //            return false;
+        //    }
+
+        //    // Add checks for king safety (not in check, path not attacked)
+        //    return true;
+        //}
 
         //--------------------------------------------------------||
         //----[ Constructors ]------------------------------------||
@@ -32,11 +73,11 @@ namespace ChessLib
         //temporarily nullable - need to implement ConvertStateToString function
         public string? GameStateString { get; set; }
 
-        public ChessState (int nRow, int nCol)
+        public ChessState(int nRow, int nCol)
         {
-            nRows     = nRow;
-            nColumns  = nCol;
-            _theBoard = new IPiece[nRow, nCol];  
+            nRows = nRow;
+            nColumns = nCol;
+            _theBoard = new IPiece[nRow, nCol];
         }
 
         public void InitializeBoard()
@@ -50,16 +91,21 @@ namespace ChessLib
         //----[ Board Accessors ]---------------------------------||
         //--------------------------------------------------------||
 
+        public IPiece GetPieceAt(IBoardLocation destination)
+        {
+            return _theBoard[destination.Row, destination.Col];
+        }
+
         public IPiece this[int row, int col]
         {
             get { return _theBoard[row, col]; }
             set { _theBoard[row, col] = value; }
         }
 
-        public IPiece this[IBoardLocation location] 
-        { 
-            get => _theBoard[location.Row, location.Col]; 
-            set => _theBoard[location.Row, location.Col] = value; 
+        public IPiece this[IBoardLocation location]
+        {
+            get => _theBoard[location.Row, location.Col];
+            set => _theBoard[location.Row, location.Col] = value;
         }
 
         public IPiece this[string squareName]
@@ -85,6 +131,27 @@ namespace ChessLib
             IPiece moved = this[source];
             return moved != null && moved.CanMove(source, destination, this);
         }
+        //public bool CanMove(IBoardLocation source, IBoardLocation destination)
+        //{
+        //    bool canMove = false;
+        //    if (this[source] != null)
+        //    {
+        //        canMove = this[source].CanMove(source, destination, this);
+        //    }
+        //    return canMove;
+        //}
+        public bool CanMove(IBoardLocation source, IBoardLocation destination, IChessState state)
+        {
+            throw new NotImplementedException();
+        }
+
+
+        //public bool DoesMovePutKingInCheck(Color color, IBoardLocation source, IBoardLocation destination)
+        //{
+        //    throw new NotImplementedException();
+        //}
+
+        // public bool WhiteToMove { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
 
         //castling functions should be private, not public. Keeps the interface from being cluttered
         //we don't need to know HOW it does it, just that it does.

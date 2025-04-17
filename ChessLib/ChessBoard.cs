@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-/*
+/* Offical Chessboard Layout
  *     ___________________
  *  7  |  🏼  🏼  🏼  🏼|
  *  6  |🏼  🏼  🏼  🏼  |
@@ -16,8 +16,19 @@ using System.Threading.Tasks;
  *  0  |🏼  🏼  🏼  🏼  |
  *     -------------------
  *       A B C D E F G H
+ * Chessboard Array Nb Layout
+ *     ___________________
+ *  0  |  🏼  🏼  🏼  🏼|
+ *  1  |🏼  🏼  🏼  🏼  |
+ *  2  |  🏼  🏼  🏼  🏼|
+ *  3  |🏼  🏼  🏼  🏼  |
+ *  4  |  🏼  🏼  🏼  🏼|
+ *  5  |🏼  🏼  🏼  🏼  |
+ *  6  |  🏼  🏼  🏼  🏼|
+ *  7  |🏼  🏼  🏼  🏼  |
+ *     -------------------
+ *       0 1 2 3 4 5 6 7
 */
-
 namespace ChessLib
 {
     public class ChessBoard : IBoard
