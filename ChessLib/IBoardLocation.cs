@@ -8,17 +8,8 @@ namespace ChessLib
 {
     public interface IBoardLocation : IEquatable<IBoardLocation>
     {
-        int Row
-        {
-            get;
-        }
-        int Column
-        {
-            get;
-        }
-        string Name
-        {
-            get;
-        }
+        string Name { get; }
+          int  Col  { get; }
+          int  Row  { get; }
     }
 }

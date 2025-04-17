@@ -10,16 +10,15 @@ namespace ChessLib
     // LocalPlayer IMPLEMENTS IPlayer
     public class LocalPlayer : IPlayer
     {
-        public LocalPlayer(string firstName,
-            string lastName, int rating)
-        {
-            FirstName = firstName; 
-            LastName = lastName;
-            Rating = rating;
-        }
+        public string FirstName { get; set; }
+        public string LastName  { get; set; }
+        public  int    Rating   { get; set; }
 
-        public string FirstName { get; set; } 
-        public string LastName { get; set; }
-        public int Rating { get; set; }
+        public LocalPlayer(string firstName, string lastName, int rating)
+        {
+            FirstName = firstName;
+            LastName  = lastName;
+            Rating    = rating;
+        }
     }
 }

@@ -1,79 +1,71 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Data;
 using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 
 namespace ChessLib
 {
     public class Pawn : IPiece
     {
-        public Pawn(Color pawnColor)
+        public Color  _color { get; }
+        public string _abrev { get; }
+
+        public Pawn(Color color)
         {
-            Color = pawnColor;
-            Abbreviation = (Color == Color.Black) ? "p" : "P";
-
+            _color = color;
+            _abrev = _color == Color.Black ? "p" : "P";
         }
-
-        public Color Color { get; }
-
-        public string Abbreviation { get; }
-
 
         public bool CanMove(IBoardLocation source, IBoardLocation destination, bool isCapture)
         {
-            //direction matters here, so we don't use absolute value. Pawn cannot move backwards, but can move left or right
-            //int rowDifference = destination.Row - source.Row;
-            //int columnDifference = destination.Column - source.Column;
-
-            //int moveDirection = (this.Color == Color.White) ? 1 : -1;
-            ////if the pawn is moving forward one square:
-            //if (columnDifference == 0 && rowDifference == moveDirection)
-            //{
-            //    return true;
-            //}
-            //if (isCapture && Math.Abs(columnDifference) == 1 && rowDifference == moveDirection)
-            //{
-            //    return true;
-            //}
-            return false;
+            throw new NotImplementedException();
         }
 
-        public bool CanMove(IBoardLocation source, IBoardLocation destination, IChessState gameState)
+        public bool CanMove(IBoardLocation source, IBoardLocation destination, IChessState state)
         {
-            //JF: Fixed multiple returns
-            bool result = false;
+            int moveDirection = 0; 
+            int startRow = 0;
 
-            int START_ROW = this.Color == Color.White ?  6 : 1;
-            int MOV_DIR = (this.Color == Color.White) ? -1 : 1;
-
-           
-            int VALID_ROW = source.Row + MOV_DIR;
-            int VALID_COL = source.Column;
-
-            //  1 -> forward move for White pawn
-            // -1 -> forward move for black pawn
-
-
-            //JF: Cleaned up logic for pawn movement
-            int ROW_DIF = (destination.Row - source.Row) * MOV_DIR;
-
-            //check to see if we're starting from beginning and tried to move 2 spaces
-            if (source.Row == START_ROW && ROW_DIF == 2 && VALID_COL == destination.Column)
+            if (this._color == Color.Black)
             {
-                result = true;
+                moveDirection = 1;
+                startRow = 1;
             }
-            //we moved 1 space up
             else
-            if (ROW_DIF == 1 && VALID_COL == destination.Column)
             {
-                result = true;
+                moveDirection = -1;
+                startRow = 6;
+            }
+
+            int RowDifference = destination.Row - source.Row;
+            int ColDifference = destination.Col - source.Col;
+            IPiece DestinationPiece = state[destination];
+
+            bool result = false;
+            //these are the rules for moving the pawn
+     
+            bool ColStaysTheSame = ColDifference == 0;
+            bool MovedOne = RowDifference == (1 * moveDirection);
+            bool MovedTwo = RowDifference == (2 * moveDirection);
+            bool destinationIsEmpty = DestinationPiece == null;
+            bool hasNotMoved = source.Row == startRow;
+
+            //if the column stays the same 
+            if (ColStaysTheSame)
+            {
+                if (destinationIsEmpty)
+                {
+                    // if the pawn has not moved from the starting position 
+                    if (hasNotMoved)
+                    {
+                        if (MovedOne || MovedTwo) { result = true; }
+                    }
+                    else
+                    {
+                        if (MovedOne) { result = true; }
+                    }
+                }
             }
 
             return result;
         }
-
     }
 }

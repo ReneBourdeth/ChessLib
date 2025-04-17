@@ -11,122 +11,95 @@ namespace ChessLib
     {
         private IPiece[,] _theBoard;
 
-        //Implemented correct initialization of rows, columns, and the board array
+        public int MoveNumber { get; set; }
+        public int DrawCount  { get; set; }
+        public int nColumns   { get; set; }
+        public int  nRows     { get; set; }
+
+        //--------------------------------------------------------||
+        //----[ Special Rules ]-----------------------------------||
+        //--------------------------------------------------------||
+
+        public IBoardLocation? EnPassantSquare { get; set; }
+
+        public bool[] CanCastleKingSide  { get; set; } = { false, false };
+        public bool[] CanCastleQueenSide { get; set; } = { false, false };
+
+        //--------------------------------------------------------||
+        //----[ Constructors ]------------------------------------||
+        //--------------------------------------------------------||
+
+        //temporarily nullable - need to implement ConvertStateToString function
+        public string? GameStateString { get; set; }
+
         public ChessState (int nRow, int nCol)
         {
-            nRows = nRow;
-            nColumns = nCol;
-            _theBoard = new IPiece[nRow, nCol];
+            nRows     = nRow;
+            nColumns  = nCol;
+            _theBoard = new IPiece[nRow, nCol];  
         }
 
-        //Implemented initialization of empty board
         public void InitializeBoard()
         {
-            for (int row = 0; row < nRows; row++){
-                for (int col = 0; col < nColumns; col++){
+            for (int row = 0; row < nRows; row++)
+                for (int col = 0; col < nColumns; col++)
                     _theBoard[row, col] = null;
-                }
-            }
         }
-        //Implemented IPiece method with location
-        public IPiece this[IBoardLocation location] { get => _theBoard[location.Row, location.Column]; set => _theBoard[location.Row, location.Column] = value; }
-        //Implemented IPiece method with squarename conversion
+
+        //--------------------------------------------------------||
+        //----[ Board Accessors ]---------------------------------||
+        //--------------------------------------------------------||
+
+        public IPiece this[int row, int col]
+        {
+            get { return _theBoard[row, col]; }
+            set { _theBoard[row, col] = value; }
+        }
+
+        public IPiece this[IBoardLocation location] 
+        { 
+            get => _theBoard[location.Row, location.Col]; 
+            set => _theBoard[location.Row, location.Col] = value; 
+        }
+
         public IPiece this[string squareName]
         {
             get
             {
-                var (row, col) = ConvertSquareToCoordinates(squareName);
-                return _theBoard[row, col];
+                (int row, int col) coords = ConvertSquareNameToCoordinates(squareName);
+                return _theBoard[coords.row, coords.col];
             }
             set
             {
-                var (row, col) = ConvertSquareToCoordinates(squareName);
-                _theBoard[row, col] = value;
+                (int row, int col) coords = ConvertSquareNameToCoordinates(squareName);
+                _theBoard[coords.row, coords.col] = value;
             }
         }
-        //Implemented IPiece method with rows and columns
-        public IPiece this[int row, int col]{ get => _theBoard[row, col]; set => _theBoard[row, col] = value; }
 
-        //Working on CanCastleKingSide currently
-        public bool[] CanCastleKingSide
-        {
-            get
-            {
-                return new bool[]
-                {
-            CanCastleKingSideForColor(Color.White),
-            CanCastleKingSideForColor(Color.Black)
-                };
-            }
-            set {  }
-        }
-
-        private bool CanCastleKingSideForColor(Color color)
-        {
-            int row = (color == Color.White) ? 7 : 0;  // White starts at row 7 (a1), Black at row 0 (a8)
-            var king = _theBoard[row, 4] as King;      // King starts at column 4 (e1/e8)
-            var rook = _theBoard[row, 7] as Rook;      // Kingside Rook at column 7 (h1/h8)
-
-            // Check if king/rook exist, match color, and haven't moved
-            if (king == null || rook == null || king.Color != color || rook.Color != color)
-                return false;
-            if (king.HasMoved || rook.HasMoved)
-                return false;
-
-            // Check if squares between king and rook are empty (columns 5 and 6)
-            for (int col = 5; col <= 6; col++)
-            {
-                if (_theBoard[row, col] != null)
-                    return false;
-            }
-
-            // Add checks for king safety (not in check, path not attacked)
-            return true;
-        }
-
-        public bool[] CanCastleQueenSide { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
-
-        public int DrawCount { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
-        public IBoardLocation EnPassantSquare { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
-        public int MoveNumber { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
-        public int nColumns { get; set ; }
-        public int nRows { get; set; }
-        public bool WhiteToMove { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
-        public string GameStateString { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
-
-        public object Clone()
-        {
-            throw new NotImplementedException();
-        }
+        //--------------------------------------------------------||
+        //----[ Movement Checking ]-------------------------------||
+        //--------------------------------------------------------||
 
         public bool CanMove(IBoardLocation source, IBoardLocation destination)
         {
-            bool canMove = false;
-            if (this[source] != null)
-            {
-                canMove = this[source].CanMove(source, destination, this);
-            }
-            return canMove;
+            IPiece moved = this[source];
+            return moved != null && moved.CanMove(source, destination, this);
         }
 
-        public IPiece GetPieceAt(IBoardLocation destination)
-        {
-            return _theBoard[destination.Row, destination.Column];
-        }
+        //castling functions should be private, not public. Keeps the interface from being cluttered
+        //we don't need to know HOW it does it, just that it does.
 
-        public bool DoesMovePutKingInCheck(Color color, IBoardLocation source, IBoardLocation destination)
-        {
-            throw new NotImplementedException();
-        }
+        //need a function that resolves after the client performs a move
+        //check castling rules and sets values
+        //en passant square will be set by pawn when it moves 2 places
+        //at the end of every move, convert to a string and store in GameStateString
 
-        public bool CanMove(IBoardLocation source, IBoardLocation destination, IChessState state)
-        {
-            throw new NotImplementedException();
-        }
-
+        //--------------------------------------------------------||
+        //----[ Utility ]-----------------------------------------||
+        //--------------------------------------------------------||
 
         //Added conversion from square name to coordinates
-        private (int, int) ConvertSquareToCoordinates(string squareName)
+        private (int, int) ConvertSquareNameToCoordinates(string squareName)
         {
             if (squareName.Length < 2 || squareName.Length > 2)
                 throw new ArgumentException("Invalid square name");
@@ -141,6 +114,27 @@ namespace ChessLib
                 throw new ArgumentException("Square name out of bounds");
 
             return (row, col);
+        }
+
+        public object Clone()
+        {
+            throw new NotImplementedException();
+        }
+
+        //--------------------------------------------------------||
+        //----[ Move Utility ]------------------------------------||
+        //--------------------------------------------------------||
+
+        internal bool MovementIsDiagonalAndClear()
+        {
+            bool result = false;
+            return result;
+        }
+
+        internal bool MovementIsHorizontalAndClear()
+        {
+            bool result = false;
+            return result;
         }
     }
 }
