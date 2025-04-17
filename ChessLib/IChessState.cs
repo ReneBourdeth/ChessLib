@@ -10,10 +10,10 @@ namespace ChessLib
     public interface IChessState : ICloneable
     {
         int MoveNumber { get; set; }
-        int DrawCount  { get; set; }
+        int DrawCount { get; set; }
 
-        int nColumns   { get; set; }
-        int  nRows     { get; set; }
+        int nColumns { get; set; }
+        int nRows { get; set; }
 
         bool WhiteToMove { get; set; }
 
@@ -30,8 +30,8 @@ namespace ChessLib
         //----[ Board Accessors ]--------------------------||
         IPiece GetPieceAt(IBoardLocation destination);
         IPiece this[IBoardLocation location] { get; set; }
-        IPiece this[int row, int col]        { get; set; }
-        IPiece this[string squareName]       { get; set; }
+        IPiece this[int row, int col] { get; set; }
+        IPiece this[string squareName] { get; set; }
         //-------------------------------------------------||
 
         //----[ Move Checking ]----------------------------||

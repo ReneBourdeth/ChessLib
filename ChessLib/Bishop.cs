@@ -18,7 +18,7 @@ namespace ChessLib
 
         public Color Color { get; }
 
-        public string Abbreviation{ get; }
+        public string Abbreviation { get; }
 
         public bool CanMove(IBoardLocation source, IBoardLocation destination, bool isCapture)
         {
@@ -33,7 +33,7 @@ namespace ChessLib
             bool isValid = false;
 
             //Basic diagonal move check
-            if(CanMove(source, destination, false))
+            if (CanMove(source, destination, false))
             {
                 int rowStep = destination.Row > source.Row ? 1 : -1;
                 int colStep = destination.Col > source.Col ? 1 : -1;

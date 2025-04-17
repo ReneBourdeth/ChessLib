@@ -4,7 +4,7 @@ namespace ChessLib
 {
     public class Rook : IPiece
     {
-        public Color  _color { get; }
+        public Color _color { get; }
         public string _abrev { get; }
         public bool HasMoved { get; set; }
 

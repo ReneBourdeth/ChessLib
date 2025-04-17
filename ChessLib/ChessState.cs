@@ -12,18 +12,22 @@ namespace ChessLib
         private IPiece[,] _theBoard;
 
         public int MoveNumber { get; set; }
-        public int DrawCount  { get; set; }
-        public int nColumns   { get; set; }
-        public int  nRows     { get; set; }
+        public int DrawCount { get; set; }
+        public int nColumns { get; set; }
+        public int nRows { get; set; }
 
         //--------------------------------------------------------||
         //----[ Special Rules ]-----------------------------------||
         //--------------------------------------------------------||
 
         public IBoardLocation? EnPassantSquare { get; set; }
-
-        public bool[] CanCastleKingSide  { get; set; } = { false, false };
+        public bool WhiteToMove { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        public bool[] CanCastleKingSide { get; set; } = { false, false };
         public bool[] CanCastleQueenSide { get; set; } = { false, false };
+        public bool DoesMovePutKingInCheck(Color color, IBoardLocation source, IBoardLocation destination)
+        {
+            throw new NotImplementedException();
+        }
 
         //Working on CanCastleKingSide currently
         //public bool[] CanCastleKingSide
@@ -69,11 +73,11 @@ namespace ChessLib
         //temporarily nullable - need to implement ConvertStateToString function
         public string? GameStateString { get; set; }
 
-        public ChessState (int nRow, int nCol)
+        public ChessState(int nRow, int nCol)
         {
-            nRows     = nRow;
-            nColumns  = nCol;
-            _theBoard = new IPiece[nRow, nCol];  
+            nRows = nRow;
+            nColumns = nCol;
+            _theBoard = new IPiece[nRow, nCol];
         }
 
         public void InitializeBoard()
@@ -98,10 +102,10 @@ namespace ChessLib
             set { _theBoard[row, col] = value; }
         }
 
-        public IPiece this[IBoardLocation location] 
-        { 
-            get => _theBoard[location.Row, location.Col]; 
-            set => _theBoard[location.Row, location.Col] = value; 
+        public IPiece this[IBoardLocation location]
+        {
+            get => _theBoard[location.Row, location.Col];
+            set => _theBoard[location.Row, location.Col] = value;
         }
 
         public IPiece this[string squareName]
@@ -136,6 +140,11 @@ namespace ChessLib
         //    }
         //    return canMove;
         //}
+        public bool CanMove(IBoardLocation source, IBoardLocation destination, IChessState state)
+        {
+            throw new NotImplementedException();
+        }
+
 
         //public bool DoesMovePutKingInCheck(Color color, IBoardLocation source, IBoardLocation destination)
         //{

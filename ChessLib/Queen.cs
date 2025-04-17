@@ -4,7 +4,7 @@ namespace ChessLib
 {
     public class Queen : IPiece
     {
-        public Color  _color { get; }
+        public Color _color { get; }
         public string _abrev { get; }
 
         public Queen(Color color)
@@ -39,7 +39,7 @@ namespace ChessLib
                 int currentColumn;
 
                 // Checks if movement is Bishop movement
-                if ((rowDifference > 0 && columnDifference > 0) && (rowDifference == columnDifference)) 
+                if ((rowDifference > 0 && columnDifference > 0) && (rowDifference == columnDifference))
                 {
                     int rowStep = destination.Row > source.Row ? 1 : -1;
                     int colStep = destination.Col > source.Col ? 1 : -1;
@@ -63,7 +63,7 @@ namespace ChessLib
                 }
 
                 // Checks if movement is Rook movement
-                else if ((source.Row == destination.Row || source.Col == destination.Col)) 
+                else if ((source.Row == destination.Row || source.Col == destination.Col))
                 {
                     int rowStep = 0;
                     int colStep = 0;
