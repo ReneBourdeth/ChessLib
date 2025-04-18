@@ -203,7 +203,8 @@ namespace ChessLib
             {
                 colStep = destination.Col > source.Col ? 1 : -1;
             }
-            //Vertival movement
+
+            //Vertical movement
             else if (source.Col == destination.Col)
             {
                 rowStep = destination.Row > source.Row ? 1 : -1;
