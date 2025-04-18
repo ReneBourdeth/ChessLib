@@ -35,84 +35,23 @@ namespace ChessLib
 
                 bool pathIsClear = true;
 
-                int currentRow;
-                int currentColumn;
-
                 // Checks if movement is Bishop movement
                 if ((rowDifference > 0 && columnDifference > 0) && (rowDifference == columnDifference))
                 {
-                    int rowStep = destination.Row > source.Row ? 1 : -1;
-                    int colStep = destination.Col > source.Col ? 1 : -1;
-
-                    currentRow = source.Row + rowStep;
-                    currentColumn = source.Col + colStep;
-
-                    //Check for blocking pieces diagonaly
-                    while (currentRow != destination.Row && currentColumn != destination.Col)
-                    {
-                        var temp = new ChessBoardLocation(currentRow, currentColumn, "");
-                        if (gameState.GetPieceAt(temp) != null)
-                        {
-                            pathIsClear = false;
-                            break;
-                        }
-
-                        currentRow += rowStep;
-                        currentColumn += colStep;
-                    }
+                    //Checks for blocking pieces diagonally and path is clear
+                    pathIsClear = gameState.MovementIsDiagonalAndClear(source, destination, gameState);
                 }
 
                 // Checks if movement is Rook movement
                 else if ((source.Row == destination.Row || source.Col == destination.Col))
                 {
-                    int rowStep = 0;
-                    int colStep = 0;
-
-                    //Horizontal Movement
-                    if (source.Row == destination.Row)
-                    {
-                        colStep = destination.Col > source.Col ? 1 : -1;
-                    }
-                    //Vertival movement
-                    else if (source.Col == destination.Col)
-                    {
-                        rowStep = destination.Row > source.Row ? 1 : -1;
-                    }
-
-                    currentRow = source.Row + rowStep;
-                    currentColumn = source.Col + colStep;
-
-                    //Check for blocking pieces
-                    while (currentRow != destination.Row || currentColumn != destination.Col)
-                    {
-                        var temp = new ChessBoardLocation(currentRow, currentColumn, "");
-                        if (gameState.GetPieceAt(temp) != null)
-                        {
-                            pathIsClear = false;
-                            break;
-                        }
-
-                        currentRow += rowStep;
-                        currentColumn += colStep;
-                    }
+                    //Checks for blocking pieces horizontally and vetically and path is clear
+                    pathIsClear = gameState.MovementIsHorVerAndClear(source, destination, gameState);
                 }
 
-                if (pathIsClear)
-                {
-                    var destinationPiece = gameState[destination];
-
-                    if (destinationPiece == null)
-                    {
-                        //Empty square
-                        isValid = CanMove(source, destination, false);
-                    }
-                    else if (destinationPiece._color != this._color)
-                    {
-
-                        //Capture enemy piece
-                        isValid = CanMove(source, destination, true);
-                    }
-                }
+                //Checks if the path is clear
+                isValid = gameState.DestinationCheck(source, destination,
+                    gameState, pathIsClear, this);
             }
             return isValid;
         }

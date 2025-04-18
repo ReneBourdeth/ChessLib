@@ -29,18 +29,9 @@ namespace ChessLib
             //Basic move check
             if (CanMove(source, destination, false))
             {
-                var destinationPiece = gameState[destination];
-
-                if (destinationPiece == null)
-                {
-                    //Empty square
-                    isValid = CanMove(source, destination, false);
-                }
-                else if(destinationPiece._color != this._color)
-                {
-                    //Capture enemy piece
-                    isValid = CanMove(source, destination, false);
-                }
+                //Checks if the path is clear
+                isValid = gameState.DestinationCheck(source, destination,
+                    gameState, true, this);
             }
 
             return isValid;

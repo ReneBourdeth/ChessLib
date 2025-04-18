@@ -35,33 +35,10 @@ namespace ChessLib
                 int columnDifference = Math.Abs(source.Col - destination.Col);
 
                 bool pathIsClear = true;
-                var destinationPiece = gameState[destination];
 
-
-                // checks if new destination is empty or occupied by a piece of the color 
-                if (gameState[destination] != null)
-                {
-                    if (gameState[destination]._color == this._color)
-                    {
-                        pathIsClear = false;
-                    }
-                }
-
-                if (pathIsClear)
-                {
-                    if (destinationPiece == null)
-                    {
-                        // Empty square
-                        isValid = CanMove(source, destination, false);
-                    }
-                    else if (destinationPiece._color != this._color)
-                    {
-                        // Capture enemy piece
-                        isValid = CanMove(source, destination, true);
-                    }
-                }
-
-            
+                //Checks if the path is clear
+                isValid = gameState.DestinationCheck(source, destination,
+                    gameState, pathIsClear, this);
             }
             return isValid;
         }

@@ -39,5 +39,13 @@ namespace ChessLib
         bool CanMove(IBoardLocation source, IBoardLocation destination,
             IChessState state);
         //-------------------------------------------------||
+
+        //----[ Move Utility ]-----------------------------||
+        bool MovementIsHorVerAndClear(IBoardLocation source, IBoardLocation destination,
+             IChessState gameState);
+        bool MovementIsDiagonalAndClear(IBoardLocation source, IBoardLocation destination,
+             IChessState gameState);
+        bool DestinationCheck(IBoardLocation source, IBoardLocation destination,
+            IChessState gameState, bool pathIsClear, IPiece piece);
     }
 }

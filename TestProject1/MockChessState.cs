@@ -45,6 +45,21 @@ namespace TestProject1
             throw new NotImplementedException();
         }
 
+        public bool MovementIsHorVerAndClear(IBoardLocation source, IBoardLocation destination, IChessState gameState)
+        {
+            throw new NotImplementedException();
+        }
+
+        public bool MovementIsDiagonalAndClear(IBoardLocation source, IBoardLocation destination, IChessState gameState)
+        {
+            throw new NotImplementedException();
+        }
+
+        public bool DestinationCheck(IBoardLocation source, IBoardLocation destination, IChessState gameState, bool pathIsClear, IPiece piece)
+        {
+            throw new NotImplementedException();
+        }
+
         internal void PlacePiece(King king, ChessBoardLocation chessBoardLocation)
         {
             throw new NotImplementedException();

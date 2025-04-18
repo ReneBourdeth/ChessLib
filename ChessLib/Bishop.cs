@@ -34,44 +34,12 @@ namespace ChessLib
             //Basic diagonal move check
             if (CanMove(source, destination, false))
             {
-                int rowStep = destination.Row > source.Row ? 1 : -1;
-                int colStep = destination.Col > source.Col ? 1 : -1;
+                //Checks for blocking pieces diagonally and path is clear
+                bool pathIsClear = gameState.MovementIsDiagonalAndClear(source, destination, gameState);
 
-                int currentRow = source.Row + rowStep;
-                int currentColumn = source.Col + colStep;
-
-                bool pathIsClear = true;
-
-                //Check for blocking pieces diagonaly
-                while (currentRow != destination.Row && currentColumn != destination.Col)
-                {
-                    var temp = new ChessBoardLocation(currentRow, currentColumn, "");
-                    if (gameState.GetPieceAt(temp) != null)
-                    {
-                        pathIsClear = false;
-                        break;
-                    }
-
-                    currentRow += rowStep;
-                    currentColumn += colStep;
-                }
-
-                if (pathIsClear)
-                {
-                    var destinationPiece = gameState.GetPieceAt(destination);
-
-                    if (destinationPiece == null)
-                    {
-                        //Empty square
-                        isValid = CanMove(source, destination, false);
-                    }
-                    else if (destinationPiece._color != this._color)
-                    {
-
-                        //Capture enemy piece
-                        isValid = CanMove(source, destination, true);
-                    }
-                }
+                //Checks if the destination is clear
+                isValid = gameState.DestinationCheck(source, destination,
+                    gameState, pathIsClear, this);
             }
             return isValid;
         }
