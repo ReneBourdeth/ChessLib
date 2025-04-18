@@ -47,6 +47,7 @@ namespace ChessLib
             bool MovedTwo = RowDifference == (2 * moveDirection);
             bool destinationIsEmpty = DestinationPiece == null;
             bool hasNotMoved = source.Row == startRow;
+            bool diagonalMove = Math.Abs(ColDifference) == 1 && MovedOne;
 
             //if the column stays the same 
             if (ColStaysTheSame)
@@ -62,6 +63,16 @@ namespace ChessLib
                     {
                         if (MovedOne) { result = true; }
                     }
+                     
+                }
+            }
+
+            if (diagonalMove)
+            {
+                // Check if destination contains an opponent's piece
+                if (DestinationPiece != null && DestinationPiece._color != this._color)
+                {
+                    result = true;  // The pawn can capture the opponent's piece
                 }
             }
 
