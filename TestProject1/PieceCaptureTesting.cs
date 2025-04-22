@@ -86,7 +86,7 @@ namespace TestProject1
         }
 
         [TestMethod]
-        public void T02_pawnCanCaptureEnemy()
+        public void T04_pawnCanCaptureEnemy()
         {
             var tempState = new ChessState(8, 8);
             IPiece myPawn = new Pawn(Color.White);
@@ -105,7 +105,7 @@ namespace TestProject1
         }
 
         [TestMethod]
-        public void T03_pawnCannotCaptureAlly()
+        public void T05_pawnCannotCaptureAlly()
         {
             var tempState = new ChessState(8, 8);
             IPiece myPawn = new Pawn(Color.White);
@@ -124,7 +124,7 @@ namespace TestProject1
         }
         
         [TestMethod]
-        public void T04_bishopCanCaptureEnemy()
+        public void T06_bishopCanCaptureEnemy()
         {
             var tempState = new ChessState(8, 8);
             IPiece myBishop = new Bishop(Color.White);
@@ -143,7 +143,7 @@ namespace TestProject1
         }
 
         [TestMethod]
-        public void T05_bishopCannotCaptureAlly()
+        public void T07_bishopCannotCaptureAlly()
         {
             var tempState = new ChessState(8, 8);
             IPiece myBishop = new Bishop(Color.White);
@@ -162,15 +162,13 @@ namespace TestProject1
         }
         
         [TestMethod]
-        public void T06_knightCanCaptureEnemy()
+        public void T08_knightCanCaptureEnemy()
         {
             var tempState = new ChessState(8, 8);
             IPiece myKnight = new Knight(Color.White);
-            IPiece friendKnight = new Knight(Color.White);
             IPiece enemyKnight = new Knight(Color.Black);
 
             IBoardLocation source1 = new ChessBoardLocation(1, 0, "b1");
-            IBoardLocation source2 = new ChessBoardLocation(3, 1, "d2");
             IBoardLocation destination = new ChessBoardLocation(2, 2, "c3");
 
             //Added myKnight to the chessboard
@@ -183,8 +181,12 @@ namespace TestProject1
         }
 
         [TestMethod]
-        public void T07_knightCanCaptureEnemy()
+        public void T09_knightCannotCaptureAlly()
         {
+            var tempState = new ChessState(8, 8);
+            IPiece myKnight = new Knight(Color.White);
+            IPiece friendKnight = new Knight(Color.White);
+
             IBoardLocation source1 = new ChessBoardLocation(1, 0, "b1");
             IBoardLocation source2 = new ChessBoardLocation(3, 1, "d2");
 
@@ -198,15 +200,13 @@ namespace TestProject1
         }
 
         [TestMethod]
-        public void T05_queenCanCapture()
+        public void T10_queenCanCaptureEnemy()
         {
             var tempState = new ChessState(8, 8);
             IPiece myQueen = new Queen(Color.White);
-            IPiece friendPawn = new Pawn(Color.White);
             IPiece enemyQueen = new Queen(Color.Black);
 
             IBoardLocation source1 = new ChessBoardLocation(4, 3, "d4");
-            IBoardLocation source2 = new ChessBoardLocation(2, 5, "f6");
             IBoardLocation destination = new ChessBoardLocation(4, 0, "a4");
 
             // Added myQueen to the chessboard
@@ -216,6 +216,17 @@ namespace TestProject1
 
             // The queen can capture an enemy queen
             Assert.IsTrue(myQueen.CanMove(source1, destination, tempState));
+        }
+
+        [TestMethod]
+        public void T11_queenCannotCaptureAlly()
+        {
+            var tempState = new ChessState(8, 8);
+            IPiece myQueen = new Queen(Color.White);
+            IPiece friendPawn = new Pawn(Color.White);
+
+            IBoardLocation source1 = new ChessBoardLocation(4, 3, "d4");
+            IBoardLocation source2 = new ChessBoardLocation(2, 5, "f6");
 
             // Added friendPawn to the chessBoard
             tempState[source2] = friendPawn;
