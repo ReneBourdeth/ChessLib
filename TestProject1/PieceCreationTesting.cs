@@ -15,7 +15,6 @@ namespace TestProject1
         public void T00_createKing()
         {
             IPiece myKing = new King(Color.White);
-
             Assert.AreEqual(Color.White, myKing._color);
             Assert.AreEqual("K", myKing._abrev);
 

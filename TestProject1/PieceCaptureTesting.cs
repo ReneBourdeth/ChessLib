@@ -13,7 +13,7 @@ namespace TestProject1
         {
             var tempState = new ChessState(8, 8);
             IPiece myKing = new King(Color.White);
-            IPiece enemyKing = new King(Color.Black);
+            IPiece enemyPawn = new Pawn(Color.Black);
 
             IBoardLocation source1 = new ChessBoardLocation(4, 3, "d4");
             IBoardLocation destination = new ChessBoardLocation(3, 4, "e5");
@@ -21,7 +21,7 @@ namespace TestProject1
             //Added myKing to the chessboard
             tempState[source1] = myKing;
             //Added enemyKing to the chessboard
-            tempState[destination] = enemyKing;
+            tempState[destination] = enemyPawn;
 
             //The king can capture an enemy king
             Assert.IsTrue(myKing.CanMove(source1, destination, tempState));
@@ -90,7 +90,7 @@ namespace TestProject1
         {
             var tempState = new ChessState(8, 8);
             IPiece myPawn = new Pawn(Color.White);
-            IPiece enemyPawn = new King(Color.Black);
+            IPiece enemyPawn = new Pawn(Color.Black);
 
             IBoardLocation source1 = new ChessBoardLocation(6, 3, "d2");
             IBoardLocation destination = new ChessBoardLocation(4, 3, "d4");
@@ -204,7 +204,7 @@ namespace TestProject1
         {
             var tempState = new ChessState(8, 8);
             IPiece myQueen = new Queen(Color.White);
-            IPiece enemyQueen = new Queen(Color.Black);
+            IPiece enemyPawn = new Pawn(Color.Black);
 
             IBoardLocation source1 = new ChessBoardLocation(4, 3, "d4");
             IBoardLocation destination = new ChessBoardLocation(4, 0, "a4");
@@ -212,7 +212,7 @@ namespace TestProject1
             // Added myQueen to the chessboard
             tempState[source1] = myQueen;
             // Added enemyQueen to the chessboard
-            tempState[destination] = enemyQueen;
+            tempState[destination] = enemyPawn;
 
             // The queen can capture an enemy queen
             Assert.IsTrue(myQueen.CanMove(source1, destination, tempState));

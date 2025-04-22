@@ -15,14 +15,13 @@ namespace TestProject1
         [TestMethod]
         public void T00_kingCanMove()
         {
+            // Creates testing piece
             IPiece myKing = new King(Color.White);
 
-            // Create the source at d4 (row = 4, column = 3)
-            int sourceRow = 4, sourceColumn = 3;
+            // Creates the source for myKing at d4 (row = 4, column = 3)
+            IBoardLocation source = new ChessBoardLocation(4, 3, "d4");
 
-            IBoardLocation source = new ChessBoardLocation(sourceRow, sourceColumn, "d4");
-
-            // Test basic valid moves (using CanMove with isCapture)
+            // Tests basic valid moves
             Assert.IsTrue(myKing.CanMove(source, new ChessBoardLocation(3, 3, "d5"), false)); // Up
             Assert.IsTrue(myKing.CanMove(source, new ChessBoardLocation(5, 3, "d3"), false)); // Down
             Assert.IsTrue(myKing.CanMove(source, new ChessBoardLocation(4, 2, "c4"), false)); // Left
@@ -36,24 +35,28 @@ namespace TestProject1
         [TestMethod]
         public void T01_kingCannotMove() // invalid movement testing
         {
-            var tempState = new ChessState(8, 8);
+            // Creates testing pieces 
             IPiece myKing = new King(Color.White);
             IPiece friendPawn = new Pawn(Color.White);
 
-            // Create the source at d4 (row = 4, column = 3)
+            // Create the source for myKing at d4 (row = 4, column = 3)
             int sourceRow = 4, sourceColumn = 3;
-
             IBoardLocation source = new ChessBoardLocation(sourceRow, sourceColumn, "d4");
-            IBoardLocation friendDestination = new ChessBoardLocation(sourceRow + 1, sourceColumn + 1, "e3");
 
-            // Test invalid moves
+            // Creates source to tests friendly piece interaction
+            IBoardLocation friendSource = new ChessBoardLocation(sourceRow + 1, sourceColumn + 1, "e3");
+
+            // Tests invalid moves
             Assert.IsFalse(myKing.CanMove(source, new ChessBoardLocation(2, 3, "d6"), false)); // 2 squares up
             Assert.IsFalse(myKing.CanMove(source, new ChessBoardLocation(4, 1, "b4"), false)); // 2 squares left
 
-            // Test game-state logic (using CanMove with IChessState)
-            // Case 1: if there is a piece in betweem destination and source
-            tempState[source] = myKing; //Added myKing to the chessboard
-            tempState[friendDestination] = friendPawn; //Added friendPawn to the chessboard
+            // Creates temporary board to test piece interactions
+            var tempState = new ChessState(8, 8);
+
+            // Tests movement if there is a piece in betweem destination and source
+            tempState[source] = myKing;             // Added myKing to the chessboard
+            tempState[friendSource] = friendPawn;   //Added friendPawn to the chessboard
+
             // King cant move if a friend piece is blocking its path
             Assert.IsFalse(myKing.CanMove(source, new ChessBoardLocation(6, 5, "f2"), tempState));
 
@@ -66,21 +69,22 @@ namespace TestProject1
         [TestMethod]
         public void T02_rookCanMove()
         {
+            // Creates testing piece
             IPiece myRook = new Rook(Color.White);
 
-            IBoardLocation source = new ChessBoardLocation(0, 0, "a1");
-            IBoardLocation destination1 = new ChessBoardLocation(6, 0, "a6");
-            IBoardLocation destination2 = new ChessBoardLocation(0, 3, "d1");
+            // Create the source for myRook at a7 (row = 4, column = 3)
+            IBoardLocation source = new ChessBoardLocation(0, 0, "a7");
 
             //Rook can move vertically
-            Assert.IsTrue(myRook.CanMove(source, destination1, false));
+            Assert.IsTrue(myRook.CanMove(source, new ChessBoardLocation(6, 0, "a1"), false));
             //Rook can move horizontally
-            Assert.IsTrue(myRook.CanMove(source, destination2, false));
+            Assert.IsTrue(myRook.CanMove(source, new ChessBoardLocation(0, 3, "d7"), false));
         }
 
         [TestMethod]
         public void T03_rookCannotMove()
         {
+            // Creates testing pieces 
             var tempState = new ChessState(8, 8);
             IPiece myRook = new Rook(Color.White);
             IPiece friendPawn = new Pawn(Color.White);
@@ -105,6 +109,7 @@ namespace TestProject1
         [TestMethod]
         public void T04_pawnCanMove()
         {
+            // Creates testing piece
             IPiece myPawn = new King(Color.White);
 
             // Create the source at d2 (row = 6, column = 3)
@@ -113,13 +118,14 @@ namespace TestProject1
             IBoardLocation source = new ChessBoardLocation(sourceRow, sourceColumn, "d2");
 
             // Test basic valid moves (using CanMove with isCapture)
-            Assert.IsTrue(myPawn.CanMove(source, new ChessBoardLocation(3, 3, "d5"), false)); // Up 2 from start
+            Assert.IsTrue(myPawn.CanMove(source, new ChessBoardLocation(4, 3, "d5"), false)); // Up 2 from start
             Assert.IsTrue(myPawn.CanMove(source, new ChessBoardLocation(5, 3, "d5"), false)); // Up 1 from start
         }
 
         [TestMethod]
         public void T05_pawnCannotMove()
         {
+            // Creates testing pieces 
             var tempState = new ChessState(8, 8);
             IPiece myPawn = new King(Color.White);
             IPiece friendPawn = new Pawn(Color.White);
@@ -147,6 +153,7 @@ namespace TestProject1
         [TestMethod]
         public void T06_bishopCanMove()
         {
+            // Creates testing piece
             IPiece myBishop = new Bishop(Color.White);
 
             IBoardLocation source = new ChessBoardLocation(2, 0, "c1");
@@ -159,6 +166,7 @@ namespace TestProject1
         [TestMethod]
         public void T07_bishopCannotMove()
         {
+            // Creates testing pieces
             var tempState = new ChessState(8, 8);
             IPiece myBishop = new Bishop(Color.White);
             IPiece friendPawn = new Pawn(Color.White);
@@ -183,6 +191,7 @@ namespace TestProject1
         [TestMethod]
         public void T08_knightCanMove()
         {
+            // Creates testing pieces
             var tempState = new ChessState(8, 8);
             IPiece myKnight = new Knight(Color.White);
             IPiece friendPawn = new Knight(Color.White);
@@ -206,6 +215,7 @@ namespace TestProject1
         [TestMethod]
         public void T09_knightCannotMove()
         {
+            // Creates testing piece
             IPiece myKnight = new Knight(Color.White);
 
             IBoardLocation source = new ChessBoardLocation(1, 0, "b1");
@@ -218,6 +228,7 @@ namespace TestProject1
         [TestMethod]
         public void T10_queenCanMove()
         {
+            // Creates testing piece
             IPiece myQueen = new Queen(Color.White);
 
             // Create the source at d4 (row = 4, column = 3)
@@ -240,6 +251,7 @@ namespace TestProject1
         [TestMethod]
         public void T11_queenCannotMove()
         {
+            // Creates testing pieces
             var tempState = new ChessState(8, 8);
             IPiece myQueen = new Queen(Color.White);
             IPiece friendPawn = new Pawn(Color.White);
