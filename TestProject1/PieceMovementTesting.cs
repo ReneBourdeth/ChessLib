@@ -294,8 +294,8 @@ namespace TestProject1
             var tempState = new ChessState(8, 8);
 
             // Tests movement if there is a piece in betweem destination and source
-            tempState[source] = myQueen;                //Added myQueen to the chessboard
-            tempState[friendDestination] = friendPawn;  //Added friendPawn to the chessboard
+            tempState[source] = myQueen;                // Added myQueen to the chessboard
+            tempState[friendDestination] = friendPawn;  // Added friendPawn to the chessboard
 
             // Queen cant move if a friend piece is blocking its path
             Assert.IsFalse(myQueen.CanMove(source, new ChessBoardLocation(6, 5, "f2"), tempState));
