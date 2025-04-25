@@ -215,18 +215,16 @@ namespace TestProject1
 
             // Tests valid movement
             Assert.IsTrue(myKnight.CanMove(source, new ChessBoardLocation(2, 2, "c6"), false)); // left 1 up 2
-
-            //Assert.IsTrue(myKnight.CanMove(source, new ChessBoardLocation(2, 2, "c6"), false)); // left 2 up 1
-            //Assert.IsTrue(myKnight.CanMove(source, new ChessBoardLocation(2, 2, "c6"), false)); // left 1 down 2
-            //Assert.IsTrue(myKnight.CanMove(source, new ChessBoardLocation(2, 2, "c6"), false)); // left 2 down 1
-            //Assert.IsTrue(myKnight.CanMove(source, new ChessBoardLocation(2, 2, "c6"), false)); // right 1 up 2
-            //Assert.IsTrue(myKnight.CanMove(source, new ChessBoardLocation(2, 2, "c6"), false)); // right 2 up 1
-            //Assert.IsTrue(myKnight.CanMove(source, new ChessBoardLocation(2, 2, "c6"), false)); // right 1 down 2
-            //Assert.IsTrue(myKnight.CanMove(source, new ChessBoardLocation(2, 2, "c6"), false)); // right 2 down 1
-
+            Assert.IsTrue(myKnight.CanMove(source, new ChessBoardLocation(3, 1, "b5"), false)); // left 2 up 1
+            Assert.IsTrue(myKnight.CanMove(source, new ChessBoardLocation(6, 2, "c2"), false)); // left 1 down 2
+            Assert.IsTrue(myKnight.CanMove(source, new ChessBoardLocation(5, 1, "b3"), false)); // left 2 down 1
+            Assert.IsTrue(myKnight.CanMove(source, new ChessBoardLocation(2, 4, "e6"), false)); // right 1 up 2
+            Assert.IsTrue(myKnight.CanMove(source, new ChessBoardLocation(3, 5, "f5"), false)); // right 2 up 1
+            Assert.IsTrue(myKnight.CanMove(source, new ChessBoardLocation(6, 4, "e2"), false)); // right 1 down 2
+            Assert.IsTrue(myKnight.CanMove(source, new ChessBoardLocation(5, 5, "f3"), false)); // right 2 down 1
 
             // Creates locations to tests friendly piece interaction
-            IBoardLocation friendDestination = new ChessBoardLocation(1, 1, "b2");
+            IBoardLocation friendDestination = new ChessBoardLocation(3, 2, "c5");
 
             // Creates temporary board to test piece interaction
             var tempState = new ChessState(8, 8);
@@ -236,7 +234,7 @@ namespace TestProject1
             tempState[friendDestination] = friendPawn;    //Added friendPawn to the chessboard
 
             //The Knight can jump pieces
-            Assert.IsTrue(myKnight.CanMove(source, new ChessBoardLocation(3, 2, "c5"), tempState));
+            Assert.IsTrue(myKnight.CanMove(source, new ChessBoardLocation(2, 2, "c6"), tempState));
         }
 
         [TestMethod]
