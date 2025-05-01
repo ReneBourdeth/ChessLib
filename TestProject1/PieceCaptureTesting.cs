@@ -92,17 +92,18 @@ namespace TestProject1
             IPiece myPawn = new Pawn(Color.White);
             IPiece enemyPawn = new King(Color.Black);
 
-            IBoardLocation source1 = new ChessBoardLocation(6, 3, "d2");
-            IBoardLocation destination = new ChessBoardLocation(4, 3, "d4");
+            IBoardLocation source = new ChessBoardLocation(6, 3, "d2");
+            IBoardLocation destination = new ChessBoardLocation(5, 4, "e3");  //it was 4,3, d4
 
             // Added myPawn to the chessboard
-            tempState[source1] = myPawn;
+            tempState[source] = myPawn;
             // Added enemyPawn to the chessboard
             tempState[destination] = enemyPawn;
 
             // The pawn can capture an enemy pawn
-            Assert.IsTrue(myPawn.CanMove(source1, destination, tempState));
+            Assert.IsTrue(myPawn.CanMove(source, destination, tempState));
         }
+
 
         [TestMethod]
         public void T03_pawnCannotCaptureAlly()

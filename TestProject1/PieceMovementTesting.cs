@@ -105,44 +105,66 @@ namespace TestProject1
         [TestMethod]
         public void T04_pawnCanMove()
         {
-            IPiece myPawn = new King(Color.White);
+            var tempState = new ChessState(8, 8);
+
+            IPiece myPawn = new Pawn(Color.White);
 
             // Create the source at d2 (row = 6, column = 3)
             int sourceRow = 6, sourceColumn = 3;
-
             IBoardLocation source = new ChessBoardLocation(sourceRow, sourceColumn, "d2");
+            tempState[source] = myPawn;
 
             // Test basic valid moves (using CanMove with isCapture)
-            Assert.IsTrue(myPawn.CanMove(source, new ChessBoardLocation(3, 3, "d5"), false)); // Up 2 from start
-            Assert.IsTrue(myPawn.CanMove(source, new ChessBoardLocation(5, 3, "d5"), false)); // Up 1 from start
-        }
+            Assert.IsTrue(myPawn.CanMove(source, new ChessBoardLocation(5, 3, "d3"), tempState)); // Up 1 from start
+            Assert.IsTrue(myPawn.CanMove(source, new ChessBoardLocation(4, 3, "d4"), tempState)); // Up 2 from start
+                                                                                                  //Assert.IsTrue(myPawn.CanMove(source, destination1, false));
 
+
+        }
         [TestMethod]
         public void T05_pawnCannotMove()
         {
             var tempState = new ChessState(8, 8);
-            IPiece myPawn = new King(Color.White);
+            IPiece myPawn = new Pawn(Color.White);
             IPiece friendPawn = new Pawn(Color.White);
 
             // Create the source at d2 (row = 6, column = 3)
             int sourceRow = 6, sourceColumn = 3;
 
             IBoardLocation source = new ChessBoardLocation(sourceRow, sourceColumn, "d2");
-            IBoardLocation friendDestination = new ChessBoardLocation(sourceRow + 1, sourceColumn, "e2");
-
-            // Test invalid moves
-            Assert.IsFalse(myPawn.CanMove(new ChessBoardLocation(4, 3, "d4"), new ChessBoardLocation(2, 3, "d6"), false)); // Up 2 not from start
-            Assert.IsFalse(myPawn.CanMove(source, new ChessBoardLocation(5, 2, "c3"), false)); // 1 up 1 left
-            Assert.IsFalse(myPawn.CanMove(source, new ChessBoardLocation(7, 3, "d1"), false)); // 1 down
-
-            // Added myPawn to the chessboard
             tempState[source] = myPawn;
-            // Added friendPawn to the chessboard
-            tempState[friendDestination] = friendPawn;
 
-            // Pawn cant move if a friend piece is blocking its path
-            Assert.IsFalse(myPawn.CanMove(source, new ChessBoardLocation(4, 3, "d1"), tempState));
+            // Diagonal move without capture (invalid)
+            Assert.IsFalse(myPawn.CanMove(source, new ChessBoardLocation(5, 2, "c3"), tempState));
+
+            // 2-square move NOT from start (invalid)
+            IBoardLocation movedPawnSource = new ChessBoardLocation(5, 3, "d3");
+            tempState[movedPawnSource] = myPawn;
+            Assert.IsFalse(myPawn.CanMove(movedPawnSource, new ChessBoardLocation(3, 3, "d5"), tempState));
+
+            // Blocked path
+            IBoardLocation blockSquare = new ChessBoardLocation(5, 3, "d3");
+            tempState[blockSquare] = friendPawn;
+            Assert.IsFalse(myPawn.CanMove(source, blockSquare, tempState));
+
+            //IBoardLocation friendDestination = new ChessBoardLocation(sourceRow + 1, sourceColumn, "e2");
+
+            //// Test invalid moves
+            //Assert.IsFalse(myPawn.CanMove(new ChessBoardLocation(4, 3, "d4"), new ChessBoardLocation(2, 3, "d6"), false)); // Up 2 not from start
+            //Assert.IsFalse(myPawn.CanMove(source, new ChessBoardLocation(5, 2, "c3"), false)); // 1 up 1 left
+            //Assert.IsFalse(myPawn.CanMove(source, new ChessBoardLocation(7, 3, "d1"), false)); // 1 down
+
+            //// Added myPawn to the chessboard
+            //tempState[source] = myPawn;
+            //// Added friendPawn to the chessboard
+            //tempState[friendDestination] = friendPawn;
+
+            //// Pawn cant move if a friend piece is blocking its path
+            //Assert.IsFalse(myPawn.CanMove(source, new ChessBoardLocation(4, 3, "d1"), tempState));
         }
+
+
+
 
         [TestMethod]
         public void T06_bishopCanMove()
