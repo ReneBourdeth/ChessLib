@@ -166,11 +166,9 @@ namespace TestProject1
         {
             var tempState = new ChessState(8, 8);
             IPiece myKnight = new Knight(Color.White);
-            IPiece friendKnight = new Knight(Color.White);
             IPiece enemyKnight = new Knight(Color.Black);
 
             IBoardLocation source1 = new ChessBoardLocation(1, 0, "b1");
-            IBoardLocation source2 = new ChessBoardLocation(3, 1, "d2");
             IBoardLocation destination = new ChessBoardLocation(2, 2, "c3");
 
             //Added myKnight to the chessboard
@@ -185,6 +183,10 @@ namespace TestProject1
         [TestMethod]
         public void T07_knightCanCaptureEnemy()
         {
+            var tempState = new ChessState(8, 8);
+            IPiece myKnight = new Knight(Color.White);
+            IPiece friendKnight = new Knight(Color.White);
+
             IBoardLocation source1 = new ChessBoardLocation(1, 0, "b1");
             IBoardLocation source2 = new ChessBoardLocation(3, 1, "d2");
 
