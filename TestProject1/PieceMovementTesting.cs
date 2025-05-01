@@ -125,9 +125,12 @@ namespace TestProject1
             // Create the source at d2 (row = 6, column = 3)
             IBoardLocation source = new ChessBoardLocation(6, 3, "d2");
 
+            // Creates temporary board to test piece movement
+            var tempState = new ChessState(8, 8);
+
             // Test basic valid moves (using CanMove with isCapture)
-            Assert.IsTrue(myPawn.CanMove(source, new ChessBoardLocation(5, 3, "d3"), false)); // Up 1 from start
-            Assert.IsTrue(myPawn.CanMove(source, new ChessBoardLocation(4, 3, "d4"), false)); // Up 2 from start
+            Assert.IsTrue(myPawn.CanMove(source, new ChessBoardLocation(5, 3, "d3"), tempState)); // Up 1 from start
+            Assert.IsTrue(myPawn.CanMove(source, new ChessBoardLocation(4, 3, "d4"), tempState)); // Up 2 from start
         }
 
         [TestMethod]
@@ -141,21 +144,21 @@ namespace TestProject1
             IBoardLocation source = new ChessBoardLocation(6, 3, "d2");
 
             // Creates locations to tests friendly piece interaction
-            IBoardLocation friendDestination = new ChessBoardLocation(5, 3, "e2");
-
-            // Test invalid moves
-            Assert.IsFalse(myPawn.CanMove(new ChessBoardLocation(4, 3, "d4"), new ChessBoardLocation(2, 3, "d6"), false)); // Up 2 not from start
-            Assert.IsFalse(myPawn.CanMove(source, new ChessBoardLocation(5, 2, "c3"), false)); // 1 up 1 left
-            Assert.IsFalse(myPawn.CanMove(source, new ChessBoardLocation(7, 3, "d1"), false)); // 1 down
+            IBoardLocation friendDestination = new ChessBoardLocation(5, 3, "d3");
 
             // Creates temporary board to test piece interaction
             var tempState = new ChessState(8, 8);
+
+            // Test invalid moves
+            Assert.IsFalse(myPawn.CanMove(new ChessBoardLocation(4, 3, "d4"), new ChessBoardLocation(2, 3, "d6"), tempState)); // Up 2 not from start
+            Assert.IsFalse(myPawn.CanMove(source, new ChessBoardLocation(5, 2, "c3"), tempState)); // 1 up 1 left
+            Assert.IsFalse(myPawn.CanMove(source, new ChessBoardLocation(7, 3, "d1"), tempState)); // 1 down
 
             // Tests movement if there is a piece in betweem destination and source
             tempState[source] = myPawn;                 // Added myPawn to the chessboard
             tempState[friendDestination] = friendKing;  // Added friendPawn to the chessboard
 
-            //// Pawn cant move if a friend piece is blocking its path
+            // Pawn cant move if a friend piece is blocking its path
             Assert.IsFalse(myPawn.CanMove(source, new ChessBoardLocation(4, 3, "d1"), tempState));
         }
 
