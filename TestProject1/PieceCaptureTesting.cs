@@ -106,9 +106,15 @@ namespace TestProject1
             // Creates locations for tested pieces
             IBoardLocation source = new ChessBoardLocation(6, 3, "d2");
             IBoardLocation enemySource = new ChessBoardLocation(4, 3, "d4");
+            IBoardLocation source = new ChessBoardLocation(6, 3, "d2");
+            IBoardLocation destination = new ChessBoardLocation(5, 4, "e3");  //it was 4,3, d4
 
             // Creates temporary board to test piece interactions
             var tempState = new ChessState(8, 8);
+            // Added myPawn to the chessboard
+            tempState[source] = myPawn;
+            // Added enemyPawn to the chessboard
+            tempState[destination] = enemyPawn;
 
             // Tests movement if there is a piece in betweem destination and source
             tempState[source] = myPawn;         // Added myPawn to the chessboard
@@ -117,6 +123,7 @@ namespace TestProject1
             // The pawn can capture an enemy pawn
             Assert.IsTrue(myPawn.CanMove(source, enemySource, tempState));
         }
+
 
         [TestMethod]
         public void T05_pawnCannotCaptureAlly()
