@@ -49,13 +49,21 @@ namespace ChessLib
             bool hasNotMoved = source.Row == startRow;
             bool diagonalMove = Math.Abs(ColDifference) == 1 && MovedOne;
 
+            bool canMoveTwo = true;
+          
+            if (MovedTwo)
+            {
+                var jumpedSquare = new ChessBoardLocation(source.Row + 1, source.Col, "");
+                canMoveTwo = state.GetPieceAt(jumpedSquare) == null;
+            }
+
             //if the column stays the same 
             if (ColStaysTheSame)
             {
                 if (destinationIsEmpty)
                 {
                     // if the pawn has not moved from the starting position 
-                    if (hasNotMoved)
+                    if (hasNotMoved && canMoveTwo)
                     {
                         if (MovedOne || MovedTwo) { result = true; }
                     }
