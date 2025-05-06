@@ -22,7 +22,7 @@ namespace ChessLib
 
         public IBoardLocation? EnPassantSquare { get; set; }
         public bool WhiteToMove { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
-        public bool[] CanCastleKingSide { get; set; } = { false, false };
+        //public bool[] CanCastleKingSide { get; set; } = { false, false };
         public bool[] CanCastleQueenSide { get; set; } = { false, false };
         public bool DoesMovePutKingInCheck(Color color, IBoardLocation source, IBoardLocation destination)
         {
@@ -30,41 +30,46 @@ namespace ChessLib
         }
 
         //Working on CanCastleKingSide currently
-        //public bool[] CanCastleKingSide
-        //{
-        //    get
-        //    {
-        //        return new bool[]
-        //        {
-        //    CanCastleKingSideForColor(Color.White),
-        //    CanCastleKingSideForColor(Color.Black)
-        //        };
-        //    }
-        //    set { }
-        //}
+        public bool[] CanCastleKingSide
+        {
+            get
+            {
+                return new bool[]
+                {
+            CanCastleKingSideForColor(Color.White),
+            CanCastleKingSideForColor(Color.Black)
+                };
+            }
+            set { }
+        }
 
-        //private bool CanCastleKingSideForColor(Color color)
-        //{
-        //    int row = (color == Color.White) ? 7 : 0;  // White starts at row 7 (a1), Black at row 0 (a8)
-        //    var king = _theBoard[row, 4] as King;      // King starts at column 4 (e1/e8)
-        //    var rook = _theBoard[row, 7] as Rook;      // Kingside Rook at column 7 (h1/h8)
+        private bool CanCastleKingSideForColor(Color color)
+        {
+            bool canCastle = true;
 
-        //    // Check if king/rook exist, match color, and haven't moved
-        //    if (king == null || rook == null || king.Color != color || rook.Color != color)
-        //        return false;
-        //    if (king.HasMoved || rook.HasMoved)
-        //        return false;
+            int row = (color == Color.White) ? 7 : 0;  // White starts at row 7 (a1), Black at row 0 (a8)
+            var king = _theBoard[row, 4] as King;      // King starts at column 4 (e1/e8)
+            var rook = _theBoard[row, 7] as Rook;      // Kingside Rook at column 7 (h1/h8)
 
-        //    // Check if squares between king and rook are empty (columns 5 and 6)
-        //    for (int col = 5; col <= 6; col++)
-        //    {
-        //        if (_theBoard[row, col] != null)
-        //            return false;
-        //    }
-
-        //    // Add checks for king safety (not in check, path not attacked)
-        //    return true;
-        //}
+            // Check if king/rook exist, match color, and haven't moved
+            if (king == null || rook == null || king._color != color || rook._color != color)
+                canCastle = false;
+            else if (king.HasMoved || rook.HasMoved)
+                canCastle = false;
+            else
+            {
+                // Check if squares between king and rook are empty (columns 5 and 6)
+                for (int col = 5; col <= 6; col++)
+                {
+                    if (_theBoard[row, col] != null)
+                    {
+                        canCastle = false;
+                        break;
+                    }
+                }
+            }
+            return canCastle;
+        }
 
         //--------------------------------------------------------||
         //----[ Constructors ]------------------------------------||
