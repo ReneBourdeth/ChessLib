@@ -53,8 +53,8 @@ namespace ChessLib
           
             if (MovedTwo)
             {
-                var jumpedSquare = new ChessBoardLocation(source.Row + 1, source.Col, "");
-                canMoveTwo = state.GetPieceAt(jumpedSquare) == null;
+                var jumpedSquare = new ChessBoardLocation(source.Row + moveDirection, source.Col, "");
+                canMoveTwo = (state.GetPieceAt(jumpedSquare) == null);
             }
 
             //if the column stays the same 
