@@ -130,6 +130,9 @@ namespace TestProject1
 
             // Test basic valid moves (using CanMove with isCapture)
             Assert.IsTrue(myPawn.CanMove(source, new ChessBoardLocation(5, 3, "d3"), tempState)); // Up 1 from start
+
+            tempState.colorTurn = 0; // Set the color turn to white (caused test to fail here without it but not other tests)
+
             Assert.IsTrue(myPawn.CanMove(source, new ChessBoardLocation(4, 3, "d4"), tempState)); // Up 2 from start
         }
 

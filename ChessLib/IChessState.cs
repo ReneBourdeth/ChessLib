@@ -47,5 +47,7 @@ namespace ChessLib
              IChessState gameState);
         bool DestinationCheck(IBoardLocation source, IBoardLocation destination,
             IChessState gameState, bool pathIsClear, IPiece piece);
+
+        bool MovementTurn(IPiece piece);
     }
 }

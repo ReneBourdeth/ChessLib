@@ -34,6 +34,12 @@ namespace ChessLib
                     gameState, true, this);
             }
 
+            // checks if the move is a valid turn
+            if (isValid == true)
+            {
+                isValid = gameState.MovementTurn(this);
+            }
+
             return isValid;
         }
     }
