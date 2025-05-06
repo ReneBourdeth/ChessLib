@@ -9,7 +9,7 @@ namespace TestProject1
     {
 
         [TestMethod]
-        public void T00_DoesMovePutKingInCheck()
+        public void T00_doesMovePutKingInCheck()
         {
             // creates/initializes a temporary board
             var game = new ChessState(8, 8);
@@ -36,6 +36,12 @@ namespace TestProject1
 
             // tests if returned piece matches created piece
             Assert.AreEqual(piece, tempState.GetPieceAt(pieceDestination));
+        }
+
+        [TestMethod]
+        public void T02_doesTurnsWork()
+        {
+            
         }
     }
 }

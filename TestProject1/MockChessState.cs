@@ -60,6 +60,11 @@ namespace TestProject1
             throw new NotImplementedException();
         }
 
+        public bool MovementTurn(IPiece piece)
+        {
+            throw new NotImplementedException();
+        }
+
         internal void PlacePiece(King king, ChessBoardLocation chessBoardLocation)
         {
             throw new NotImplementedException();

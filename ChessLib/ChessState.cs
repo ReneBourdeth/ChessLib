@@ -16,6 +16,13 @@ namespace ChessLib
         public int nColumns { get; set; }
         public int nRows { get; set; }
 
+        private int _colorTurn = 0; // Default value is 0 (White)  
+        public int colorTurn
+        {
+            get => _colorTurn;
+            set => _colorTurn = value;
+        }
+
         //--------------------------------------------------------||
         //----[ Special Rules ]-----------------------------------||
         //--------------------------------------------------------||
@@ -285,6 +292,37 @@ namespace ChessLib
                 }
             }
             return isValid;
+        }
+
+        bool IChessState.MovementTurn(IPiece piece)
+        {
+            // if it's white side's turn
+            if (colorTurn.Equals(0))
+            {
+                if (piece._color == Color.White)
+                {
+                    // sets next turn to black
+                    colorTurn = 1;
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+            else // else its black side's turn
+            {
+                if (piece._color == Color.Black)
+                {
+                    // sets next turn to white
+                    colorTurn = 0;
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
         }
     }
 }
