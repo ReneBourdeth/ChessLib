@@ -41,7 +41,7 @@ namespace TestProject1
         [TestMethod]
         public void T02_doesTurnsWork()
         {
-            // Creates testing piece
+            // Creates testing pieces
             IPiece whitePiece = new Pawn(Color.White);
             IPiece blackPiece = new Pawn(Color.Black);
 
@@ -60,7 +60,47 @@ namespace TestProject1
             tempState.colorTurn = 1; // Switches color turn to black (didn't switch after last assert because the assert was false)
 
             Assert.IsFalse(whitePiece.CanMove(whiteSource, new ChessBoardLocation(5, 3, "d4"), tempState)); // tests white piece while black piece turn
+        }
 
+        [TestMethod]
+        public void T03_FenReaderTesting()
+        {
+            // Creates testing pieces
+            IPiece rook = new Rook(Color.White);
+            IPiece knight = new Knight(Color.White);
+            IPiece bishop = new Bishop(Color.White);
+            IPiece queen = new Queen(Color.Black);
+            IPiece king = new King(Color.Black);
+            IPiece pawn = new Pawn(Color.Black);
+
+            // Creates source/location for each testing piece
+            IBoardLocation rookSource = new ChessBoardLocation(7, 2, "d1");
+            IBoardLocation queenSource = new ChessBoardLocation(7, 3, "d1"); // checks if begining and end nbs 
+            IBoardLocation kingSource = new ChessBoardLocation(7, 4, "e1");
+            IBoardLocation pawnSource = new ChessBoardLocation(7, 5, "f1");
+            IBoardLocation knightSource = new ChessBoardLocation(6, 1, "b1"); // checks if begining, middle, and end nbs
+            IBoardLocation bishopSource = new ChessBoardLocation(6, 5, "d1");
+
+            // Creates temporary board to test piece movement
+            var tempState = new ChessState(8, 8);
+
+            // adds pieces to the temporary board
+            tempState[rookSource] = rook;
+            tempState[knightSource] = knight;
+            tempState[bishopSource] = bishop;
+            tempState[queenSource] = queen;
+            tempState[kingSource] = king;
+            tempState[pawnSource] = pawn;
+
+            // The predicted and actual FEN strings for the current state of the temp board
+            string predictedFenString = "8/8/8/8/8/8/1N3B2/2Rqkp2";
+            string actualFenString = tempState.fenBuilder(tempState);
+
+            // checks if the FEN string is correct
+            Assert.IsTrue(predictedFenString.Equals(actualFenString));
+
+            // shows the actual FEN string in the test output
+            Console.WriteLine("" + actualFenString);
         }
     }
 }
