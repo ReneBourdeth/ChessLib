@@ -7,10 +7,12 @@ namespace ChessLib
     {
         public Color  _color { get; }
         public string _abrev { get; }
+        public bool HasMoved { get; set; }
 
         public Pawn(Color color)
         {
             _color = color;
+            HasMoved = false;
             _abrev = _color == Color.Black ? "p" : "P";
         }
 

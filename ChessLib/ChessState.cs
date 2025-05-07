@@ -33,7 +33,58 @@ namespace ChessLib
         public bool[] CanCastleQueenSide { get; set; } = { false, false };
         public bool DoesMovePutKingInCheck(Color color, IBoardLocation source, IBoardLocation destination)
         {
-            throw new NotImplementedException();
+            bool isInCheck = false;
+
+            //Clones the game
+            var clonedChessState = (ChessState)this.Clone();
+
+            //Moves the piece on the cloned board
+            IPiece pieceToMove = clonedChessState[source];
+            clonedChessState[destination] = pieceToMove;
+            clonedChessState[source] = null;
+
+            //Finds king position
+            IBoardLocation? kingLocation = null;
+            for (int row = 0; row < clonedChessState.nRows; row++)
+            {
+                for (int col = 0; col < clonedChessState.nColumns; col++)
+                {
+                    IPiece piece = clonedChessState[row, col];
+                    if (piece is King && piece._color == color)
+                    {
+                        kingLocation = new ChessBoardLocation(row, col, "");
+                        break;
+                    }
+                }
+                if (kingLocation != null)
+                    break;
+            }
+
+            // If king not found (should never happen in valid games)
+            if (kingLocation == null)
+                return true;
+
+            // Check all opponent pieces to see if any can attack the king
+            for (int row = 0; row < clonedChessState.nRows; row++)
+            {
+                for (int col = 0; col < clonedChessState.nColumns; col++)
+                {
+                    IPiece attacker = clonedChessState[row, col];
+                    if (attacker != null && attacker._color != color)
+                    {
+                        var attackerLoc = new ChessBoardLocation(row, col, "");
+                        if (attacker.CanMove(attackerLoc, kingLocation, clonedChessState))
+                        {
+                            isInCheck = true;
+                            break;
+                        }
+                    }
+                }
+                if (isInCheck)
+                    break;
+            }
+
+            return isInCheck;
         }
 
         //Working on CanCastleKingSide currently
@@ -197,7 +248,36 @@ namespace ChessLib
 
         public object Clone()
         {
-            throw new NotImplementedException();
+            var clone = new ChessState(nRows, nColumns);
+
+            for(int row = 0; row < nRows; row++)
+            {
+                for (int col = 0; col < nColumns; col++)
+                {
+                    var piece = _theBoard[row, col];
+
+                    if (piece is King k)
+                        clone[row, col] = new King(k._color) { HasMoved = k.HasMoved };
+                    else if (piece is Rook r)
+                        clone[row, col] = new Rook(r._color) { HasMoved = r.HasMoved };
+                    else if (piece is Pawn p)
+                        clone[row, col] = new Pawn(p._color) { HasMoved = p.HasMoved };
+                    else if (piece is Knight n)
+                        clone[row, col] = new Knight(n._color);
+                    else if (piece is Bishop b)
+                        clone[row, col] = new Bishop(b._color);
+                    else if (piece is Queen q)
+                        clone[row, col] = new Queen(q._color);
+                }
+            }
+
+            clone.MoveNumber = MoveNumber;
+            clone.DrawCount = DrawCount;
+            clone.colorTurn = colorTurn;
+            clone.EnPassantSquare = EnPassantSquare;
+            clone.GameStateString = GameStateString;
+
+            return clone;
         }
 
         //--------------------------------------------------------||
