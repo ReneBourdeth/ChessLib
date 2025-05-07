@@ -88,6 +88,7 @@ namespace ChessLib
         }
 
         //Working on CanCastleKingSide currently
+        //All work by Namrata
         public bool[] CanCastleKingSide
         {
             get
@@ -101,6 +102,7 @@ namespace ChessLib
             set { }
         }
 
+        //All work by Namrata
         private bool CanCastleKingSideForColor(Color color)
         {
             bool canCastle = true;
