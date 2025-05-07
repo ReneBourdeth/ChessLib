@@ -102,5 +102,60 @@ namespace TestProject1
             // shows the actual FEN string in the test output
             Console.WriteLine("" + actualFenString);
         }
+
+
+        [TestMethod]
+        public void T04_DoesMovePutKingInCheck_ReturnsFalse_WhenKingIsSafe()
+        {
+            // Arrange
+            var state = new ChessState(8, 8);
+            state.InitializeBoard();
+
+            // Place white king at e1
+            state[7, 4] = new King(Color.White);
+
+            // Place white pawn at e2 (to move)
+            state[6, 4] = new Pawn(Color.White);
+
+            // Place black rook at a8 (not threatening king)
+            state[0, 0] = new Rook(Color.Black);
+
+            var source = new ChessBoardLocation(6, 4, "e2");
+            var destination = new ChessBoardLocation(5, 4, "e3");
+
+            // Act
+            bool putsInCheck = state.DoesMovePutKingInCheck(Color.White, source, destination);
+
+            // Assert
+            Assert.IsFalse(putsInCheck);
+        }
+
+
+        //Currently not working
+        [TestMethod]
+        public void T05_DoesMovePutKingInCheck_ReturnsTrue_WhenKingIsInCheckAfterMove()
+        {
+            // Arrange
+            var state = new ChessState(8, 8);
+            state.InitializeBoard();
+
+            // Place white king at e1
+            state[7, 4] = new King(Color.White);
+
+            // Place white pawn at f2 (to move and unblock check)
+            state[6, 5] = new Pawn(Color.White);
+
+            // Place black rook at h1 (will check the king if f2 pawn moves)
+            state[7, 7] = new Rook(Color.Black);
+
+            var source = new ChessBoardLocation(6, 5, "f2");
+            var destination = new ChessBoardLocation(5, 5, "f3");
+
+            // Act
+            bool putsInCheck = state.DoesMovePutKingInCheck(Color.White, source, destination);
+
+            // Assert
+            Assert.IsTrue(putsInCheck);
+        }
     }
 }
