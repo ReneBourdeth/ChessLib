@@ -62,7 +62,7 @@ namespace ChessLib
 
             // If king not found (should never happen in valid games)
             if (kingLocation == null)
-                return true;
+                isInCheck = true;
 
             // Check all opponent pieces to see if any can attack the king
             for (int row = 0; row < clonedChessState.nRows; row++)
