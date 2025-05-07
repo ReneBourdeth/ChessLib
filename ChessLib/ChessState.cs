@@ -195,6 +195,55 @@ namespace ChessLib
             return (row, col);
         }
 
+        public string fenBuilder(IChessState gameState)
+        {   
+            int rowCt = 7;    // rows counted on a board
+            int columnCt = 7; // columns counted on a board
+            int emptySpaces = 0; // number of empty spaces in a row
+
+            string fenString = ""; // FEN string to be returned
+
+            for (int rowNb = 0; rowNb <= rowCt; rowNb++)
+            {
+                // checks every column in the row
+                for (int i = 0; i <= columnCt; i++)
+                {
+                    if (gameState.GetPieceAt(new ChessBoardLocation(rowNb, i, "")) != null)
+                    {
+                        if (emptySpaces > 0)
+                        {
+                            // adds the number of empty spaces to the FEN string
+                            fenString += emptySpaces.ToString();
+                            emptySpaces = 0;
+                        }
+
+                        // adds the piece abbreviation to the FEN string
+                        fenString += gameState.GetPieceAt(new ChessBoardLocation(rowNb, i, ""))._abrev;
+                    }
+                    else
+                    {
+                        emptySpaces += 1;
+                    }
+                }
+
+                // if there are empty spaces at the end of the row
+                if (emptySpaces > 0)
+                {
+                    // adds the number of empty spaces to the FEN string
+                    fenString += emptySpaces.ToString();
+                }
+
+                if (rowNb != rowCt)
+                {
+                    fenString += "/"; // adds a slash between rows
+                }
+                
+                emptySpaces = 0;
+            }
+
+            return fenString;
+        }
+
         public object Clone()
         {
             throw new NotImplementedException();
