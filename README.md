@@ -37,4 +37,4 @@ Eric Mynes, Rene Bourdeth, Sameen Rahman, Namrata Upadhyaya Acharya, J. R. Fishe
 
 ## Credits
 
-- The Windows Forms board (`ChessClubClient`) was written mostly by our professor, Randy Ribler, who also added the piece and player images.
+- The Windows Forms board (`ChessClubClient`) was written mostly by our professor, Randy Ribler, who also added the piece images. The player pictures are simple placeholder drawings.
